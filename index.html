@@ -1,0 +1,2303 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanaga Wedding Events — Luxury Event Planning &amp; Catering</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Great Vibes, Cinzel, Alex Brush, Montserrat, Noto Sans Tamil -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Noto+Sans+Tamil:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome for crisp editorial icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            taupe: '#9D8C7D',
+            'taupe-deep': '#857465',
+            cream: '#F8F3EE',
+            'cream-dark': '#EFE7DF',
+            charcoal: '#262422',
+            'border-warm': '#E2D7CC'
+          },
+          fontFamily: {
+            editorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            signature: ['"Great Vibes"', 'cursive'],
+            sans: ['Montserrat', '"Noto Sans Tamil"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F8F3EE;
+      color: #262422;
+      font-family: 'Montserrat', 'Noto Sans Tamil', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body.lang-ta {
+      font-family: 'Noto Sans Tamil', 'Montserrat', sans-serif;
+    }
+
+    /* Desktop Dropdown Menu */
+    .nav-dropdown-menu {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+    .nav-dropdown:hover .nav-dropdown-menu,
+    .nav-dropdown:focus-within .nav-dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Smooth Accordions */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.32s ease;
+    }
+    .accordion-content.open {
+      max-height: 600px;
+    }
+
+    .animate-fadeIn {
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0.25; }
+      to { opacity: 1; }
+    }
+
+    /* ==========================================================================
+       3D COVERFLOW EVENTS CAROUSEL
+       ========================================================================== */
+    .coverflow-stage {
+      position: relative;
+      width: 100%;
+      height: 390px;
+      perspective: 1200px;
+      overflow: hidden;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    @media (min-width: 640px) {
+      .coverflow-stage {
+        height: 440px;
+      }
+    }
+
+    .coverflow-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+
+    .coverflow-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 230px;
+      height: 315px;
+      margin-left: -115px;
+      margin-top: -157.5px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      box-shadow: 0 22px 44px rgba(24, 18, 12, 0.45);
+      cursor: pointer;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.5s ease,
+                  filter 0.5s ease,
+                  box-shadow 0.5s ease;
+      background: #262422;
+      will-change: transform, opacity;
+    }
+
+    @media (min-width: 640px) {
+      .coverflow-card {
+        width: 280px;
+        height: 365px;
+        margin-left: -140px;
+        margin-top: -182.5px;
+      }
+    }
+
+    .coverflow-card.is-center {
+      border-color: rgba(255, 224, 166, 0.72);
+      box-shadow: 0 28px 60px rgba(20, 14, 8, 0.58), 0 0 0 1px rgba(255, 232, 180, 0.25);
+    }
+
+    .coverflow-card-img {
+      width: 100%;
+      height: 75%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .coverflow-card-footer {
+      height: 25%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 14px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(38, 36, 34, 0.88) 0%, rgba(28, 25, 22, 0.98) 100%);
+      backdrop-filter: blur(10px);
+    }
+
+    /* ==========================================================================
+       SIGNATURE FOOD MENUS — SPIN-STYLE RADIAL ARC CAROUSEL & 3D FLIP CARD
+       ========================================================================== */
+    .food-menu-section {
+      --bg-ivory: #FAF6F0;
+      --bg-ivory-deep: #F2E9DC;
+      --gold-primary: #B08D57;
+      --gold-light: #C8A56A;
+      --gold-dark: #8C6B38;
+      --gold-rich: #9E7B42;
+      position: relative;
+      background: radial-gradient(ellipse 80% 55% at 50% 0%, #FFFDF9 0%, #FAF6F0 55%, #F2E9DC 100%);
+      overflow: hidden;
+    }
+
+    .font-brand-cinzel { font-family: 'Cinzel', serif; }
+    .font-alex-brush { font-family: 'Alex Brush', cursive; }
+
+    .botanical-top-left {
+      position: absolute;
+      top: -12px;
+      left: -18px;
+      width: clamp(140px, 20vw, 250px);
+      pointer-events: none;
+      opacity: 0.55;
+      z-index: 1;
+    }
+
+    .gold-sweep-top-right {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      width: clamp(140px, 22vw, 270px);
+      pointer-events: none;
+      opacity: 0.6;
+      z-index: 1;
+    }
+
+    .food-carousel-stage {
+      position: relative;
+      width: 100%;
+      margin: 0 auto;
+      height: 390px;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .food-carousel-stage:active { cursor: grabbing; }
+
+    .wheel-mask-viewport {
+      position: absolute;
+      inset: 0;
+      -webkit-mask-image: radial-gradient(ellipse 56% 78% at 50% 78%, #000 0%, #000 60%, rgba(0,0,0,0.88) 72%, rgba(0,0,0,0.48) 83%, rgba(0,0,0,0.14) 92%, transparent 100%);
+      mask-image: radial-gradient(ellipse 56% 78% at 50% 78%, #000 0%, #000 60%, rgba(0,0,0,0.88) 72%, rgba(0,0,0,0.48) 83%, rgba(0,0,0,0.14) 92%, transparent 100%);
+    }
+
+    .corner-liquid-glass {
+      position: absolute;
+      top: 0;
+      width: 32%;
+      height: 66%;
+      pointer-events: none;
+      z-index: 20;
+      backdrop-filter: blur(8px) saturate(1.12);
+      -webkit-backdrop-filter: blur(8px) saturate(1.12);
+    }
+
+    .corner-liquid-glass--left {
+      left: 0;
+      background: radial-gradient(ellipse 92% 88% at 8% 12%, rgba(250,246,240,0.92) 0%, rgba(255,253,249,0.52) 38%, rgba(200,165,106,0.08) 64%, transparent 88%);
+      -webkit-mask-image: radial-gradient(ellipse 95% 90% at 6% 10%, #000 0%, rgba(0,0,0,0.72) 42%, rgba(0,0,0,0.22) 70%, transparent 94%);
+      mask-image: radial-gradient(ellipse 95% 90% at 6% 10%, #000 0%, rgba(0,0,0,0.72) 42%, rgba(0,0,0,0.22) 70%, transparent 94%);
+    }
+
+    .corner-liquid-glass--right {
+      right: 0;
+      background: radial-gradient(ellipse 92% 88% at 92% 12%, rgba(250,246,240,0.92) 0%, rgba(255,253,249,0.52) 38%, rgba(200,165,106,0.08) 64%, transparent 88%);
+      -webkit-mask-image: radial-gradient(ellipse 95% 90% at 94% 10%, #000 0%, rgba(0,0,0,0.72) 42%, rgba(0,0,0,0.22) 70%, transparent 94%);
+      mask-image: radial-gradient(ellipse 95% 90% at 94% 10%, #000 0%, rgba(0,0,0,0.72) 42%, rgba(0,0,0,0.22) 70%, transparent 94%);
+    }
+
+    @media (max-width: 768px) {
+      .food-carousel-stage { height: 330px; }
+      .wheel-mask-viewport {
+        -webkit-mask-image: radial-gradient(ellipse 64% 78% at 50% 76%, #000 0%, #000 64%, rgba(0,0,0,0.82) 75%, rgba(0,0,0,0.4) 86%, transparent 100%);
+        mask-image: radial-gradient(ellipse 64% 78% at 50% 76%, #000 0%, #000 64%, rgba(0,0,0,0.82) 75%, rgba(0,0,0,0.4) 86%, transparent 100%);
+      }
+      .corner-liquid-glass { width: 28%; height: 56%; }
+    }
+
+    .wheel-pivot {
+      position: absolute;
+      left: 50%;
+      width: 0;
+      height: 0;
+      will-change: transform;
+    }
+
+    .wheel-slice {
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform-origin: 0 0;
+      will-change: transform, opacity;
+      cursor: pointer;
+    }
+
+    .wedge-svg {
+      display: block;
+      overflow: visible;
+      transition: filter 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .wheel-slice:hover .wedge-svg {
+      filter: drop-shadow(0 12px 24px rgba(140, 107, 56, 0.28));
+    }
+
+    .wheel-slice.is-active .wedge-svg {
+      transform: scale(1.045) translateY(5px);
+      filter: drop-shadow(0 16px 32px rgba(140, 107, 56, 0.36));
+    }
+
+    .wedge-border { transition: stroke 0.35s ease, stroke-width 0.35s ease; }
+    .wheel-slice.is-active .wedge-border { stroke: #C8A56A; stroke-width: 3.2; }
+
+    .wedge-mini-label {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .gold-circle-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      border: 1.5px solid #C8A56A;
+      background: rgba(250, 246, 240, 0.94);
+      color: #8C6B38;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(140, 107, 56, 0.14);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .gold-circle-btn:hover {
+      background: linear-gradient(135deg, #C8A56A, #8C6B38);
+      color: #FFFDF9;
+      border-color: #8C6B38;
+      transform: translateY(-2px) scale(1.05);
+    }
+
+    .spotlight-panel { transition: opacity 0.25s ease, transform 0.25s ease; }
+    .spotlight-panel.is-updating { opacity: 0.3; transform: translateY(4px); }
+
+    .event-title-cursive-bold {
+      font-family: 'Alex Brush', cursive;
+      font-weight: 700;
+      -webkit-text-stroke: 0.6px currentColor;
+      text-shadow: 0 2px 12px rgba(176, 141, 87, 0.16);
+      letter-spacing: 0.02em;
+    }
+
+    .food-showcase-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 36px;
+      width: 100%;
+    }
+
+    @media (min-width: 1024px) {
+      .food-showcase-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 280px;
+        gap: 56px;
+        align-items: center;
+      }
+    }
+
+    .flip-card-scene {
+      width: 280px;
+      min-width: 280px;
+      max-width: 280px;
+      height: 376px;
+      perspective: 1200px;
+      flex-shrink: 0;
+      margin: 0 auto;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .flip-card-scene.is-flipped .flip-card-inner { transform: rotateY(180deg); }
+
+    .flip-card-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #FFFDF9;
+      border: 1px solid rgba(200, 165, 106, 0.38);
+      box-shadow: 0 18px 42px rgba(140, 107, 56, 0.14);
+    }
+
+    .flip-card-front { transform: rotateY(0deg); z-index: 2; display: flex; flex-direction: column; }
+    .flip-card-back { transform: rotateY(180deg); display: flex; flex-direction: column; background: linear-gradient(180deg, #FFFDF9 0%, #FAF5EC 100%); }
+
+    .card-content-fade { transition: opacity 0.22s ease; }
+    .card-content-fade.is-updating { opacity: 0.45; }
+
+    .luxury-scroll::-webkit-scrollbar { width: 5px; }
+    .luxury-scroll::-webkit-scrollbar-track { background: rgba(200, 165, 106, 0.12); border-radius: 9999px; }
+    .luxury-scroll::-webkit-scrollbar-thumb { background: rgba(176, 141, 87, 0.55); border-radius: 9999px; }
+
+    .food-service-item {
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      padding: 12px 14px;
+      background: transparent;
+      border: none;
+    }
+
+    @media (min-width: 640px) {
+      .food-service-item:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 1px;
+        height: 44px;
+        background: rgba(176, 141, 87, 0.38);
+        pointer-events: none;
+      }
+    }
+
+    .food-service-item::before {
+      content: "";
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      width: 28px;
+      height: 1.5px;
+      border-radius: 9999px;
+      background: #B08D57;
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .food-service-item:hover,
+    .food-service-item.is-active { transform: translateY(-2px); }
+    .food-service-item.is-active::before { transform: translateX(-50%) scaleX(1); opacity: 1; }
+    .food-service-item.is-active .food-service-label { color: #8C6B38; font-weight: 600; }
+    .food-service-icon { color: #B08D57; transition: transform 0.28s ease, color 0.28s ease; }
+    .food-service-item.is-active .food-service-icon { transform: scale(1.08); color: #8C6B38; }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #F8F3EE; }
+    ::-webkit-scrollbar-thumb { background: #C2B3A6; border-radius: 9999px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-taupe/30 selection:text-charcoal">
+
+  <!-- ==================== FIXED / STICKY HEADER ==================== -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent py-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+
+      <!-- Left: Kanaga Wedding Events Brand Logo -->
+      <a href="#home" class="flex items-center gap-2.5 text-white hover:opacity-90 transition shrink-0">
+        <span class="w-8 h-8 rounded-full bg-[#C8A56A]/20 border border-[#C8A56A]/60 flex items-center justify-center text-[#E8C882]">
+          <i class="fa-solid fa-crown text-xs"></i>
+        </span>
+        <div class="leading-none">
+          <span class="font-signature text-2xl sm:text-3xl tracking-wide block">Kanaga</span>
+          <span class="text-[8px] sm:text-[9px] uppercase tracking-[0.26em] text-[#E8C882] font-medium block -mt-0.5">Wedding Events</span>
+        </div>
+      </a>
+
+      <!-- Center: Desktop Navigation -->
+      <nav class="hidden lg:flex items-center space-x-6 text-[11px] uppercase tracking-[0.2em] text-white/90 font-medium">
+        <a href="#home" class="hover:text-white transition py-2 border-b border-transparent hover:border-white/70" data-i18n="nav_home">Home</a>
+
+        <!-- Events Dropdown -->
+        <div class="relative nav-dropdown">
+          <a href="#events" class="flex items-center gap-1.5 hover:text-white transition py-2">
+            <span data-i18n="nav_events">Events</span>
+            <i class="fa-solid fa-chevron-down text-[9px] opacity-75"></i>
+          </a>
+          <div class="nav-dropdown-menu absolute left-0 top-full pt-2 w-60">
+            <div class="bg-charcoal/95 backdrop-blur-md border border-white/10 rounded-xl shadow-2xl py-2 overflow-hidden">
+              <a href="#events" onclick="selectCoverflowEvent(0)" class="block px-5 py-2.5 text-[11px] tracking-wider text-white/85 hover:bg-taupe/30 hover:text-white transition" data-i18n="ev_weddings">Weddings &amp; Receptions</a>
+              <a href="#events" onclick="selectCoverflowEvent(1)" class="block px-5 py-2.5 text-[11px] tracking-wider text-white/85 hover:bg-taupe/30 hover:text-white transition" data-i18n="ev_birthdays">Birthday Functions</a>
+              <a href="#events" onclick="selectCoverflowEvent(2)" class="block px-5 py-2.5 text-[11px] tracking-wider text-white/85 hover:bg-taupe/30 hover:text-white transition" data-i18n="ev_corporate">Corporate Events</a>
+              <a href="#events" onclick="selectCoverflowEvent(3)" class="block px-5 py-2.5 text-[11px] tracking-wider text-white/85 hover:bg-taupe/30 hover:text-white transition" data-i18n="ev_dj">DJ &amp; Live Events</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Services Dropdown -->
+        <div class="relative nav-dropdown">
+          <a href="#services" class="flex items-center gap-1.5 hover:text-white transition py-2">
+            <span data-i18n="nav_services">Services</span>
+            <i class="fa-solid fa-chevron-down text-[9px] opacity-75"></i>
+          </a>
+          <div class="nav-dropdown-menu absolute left-0 top-full pt-2 w-64">
+            <div class="bg-charcoal/95 backdrop-blur-md border border-white/10 rounded-xl shadow-2xl py-2 overflow-hidden">
+              <a href="#services" onclick="selectService(0)" class="block px-5 py-2.5 text-[11px] tracking-wider text-white/85 hover:bg-taupe/30 hover:text-white transition" data-i18n="srv_sound">Sound &amp; Lighting</a>
+              <a href="#services" onclick="selectService(1)" class="block px-5 py-2.5 text-[11px] tracking-wider text-white/85 hover:bg-taupe/30 hover:text-white transition" data-i18n="srv_stage">Stage &amp; LED Wall</a>
+              <a href="#services" onclick="selectService(2)" class="block px-5 py-2.5 text-[11px] tracking-wider text-white/85 hover:bg-taupe/30 hover:text-white transition" data-i18n="srv_flower">Flower &amp; Theme Decoration</a>
+              <a href="#services" onclick="selectService(3)" class="block px-5 py-2.5 text-[11px] tracking-wider text-white/85 hover:bg-taupe/30 hover:text-white transition" data-i18n="srv_gen">Generators</a>
+              <a href="#services" onclick="selectService(4)" class="block px-5 py-2.5 text-[11px] tracking-wider text-white/85 hover:bg-taupe/30 hover:text-white transition" data-i18n="srv_photo">Photography</a>
+            </div>
+          </div>
+        </div>
+
+        <a href="#food-menus" class="hover:text-white transition py-2 border-b border-transparent hover:border-white/70" data-i18n="nav_food">Food Menus</a>
+        <a href="#packages" class="hover:text-white transition py-2 border-b border-transparent hover:border-white/70" data-i18n="nav_packages">Packages</a>
+        <a href="#gallery" class="hover:text-white transition py-2 border-b border-transparent hover:border-white/70" data-i18n="nav_gallery">Gallery</a>
+        <a href="#contact" class="hover:text-white transition py-2 border-b border-transparent hover:border-white/70" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <!-- Right Controls: EN / தமிழ் Toggle, WhatsApp, Book Now -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- Language Toggle Pill -->
+        <button id="lang-toggle" type="button" onclick="toggleLanguage()" aria-label="Toggle English or Tamil"
+          class="flex items-center bg-white/10 hover:bg-white/20 border border-white/25 rounded-full p-0.5 text-[10px] font-semibold tracking-wider text-white transition">
+          <span id="lang-en" class="px-2.5 py-1 rounded-full bg-taupe text-white transition">EN</span>
+          <span id="lang-ta" class="px-2.5 py-1 rounded-full text-white/80 transition">தமிழ்</span>
+        </button>
+
+        <!-- WhatsApp Icon Button -->
+        <a href="https://wa.me/919876543210?text=Hello%20Kanaga%20Wedding%20Events!%20I%20would%20like%20to%20inquire%20about%20event%20planning." target="_blank" rel="noopener noreferrer"
+          aria-label="Chat on WhatsApp"
+          class="hidden sm:flex items-center justify-center w-9 h-9 rounded-full border border-white/30 text-white hover:bg-[#25D366] hover:border-[#25D366] transition">
+          <i class="fa-brands fa-whatsapp text-base"></i>
+        </a>
+
+        <!-- Book Now CTA -->
+        <button type="button" onclick="openBookingModal()"
+          class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full bg-taupe hover:bg-taupe-deep text-white text-[11px] uppercase tracking-[0.18em] font-medium shadow-md transition"
+          data-i18n="cta_book">
+          Book Now
+        </button>
+
+        <!-- Mobile Menu Hamburger -->
+        <button type="button" onclick="toggleMobileDrawer()" aria-label="Open menu"
+          class="lg:hidden flex items-center justify-center w-10 h-10 rounded-full border border-white/30 text-white hover:bg-white/10 transition">
+          <i class="fa-solid fa-bars text-base"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MOBILE RESPONSIVE DRAWER ==================== -->
+  <div id="mobile-drawer-overlay" onclick="toggleMobileDrawer()" class="fixed inset-0 bg-charcoal/70 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+  <aside id="mobile-drawer" class="fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-charcoal text-white z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    <div class="flex items-center justify-between px-6 py-5 border-b border-white/10">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-crown text-[#E8C882] text-sm"></i>
+        <span class="font-signature text-3xl text-white">Kanaga Events</span>
+      </div>
+      <button type="button" onclick="toggleMobileDrawer()" aria-label="Close menu" class="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center text-white/80 hover:text-white">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-6 py-6 space-y-2 text-xs uppercase tracking-[0.18em]">
+      <a href="#home" onclick="toggleMobileDrawer()" class="block py-3 border-b border-white/10 hover:text-taupe transition" data-i18n="nav_home">Home</a>
+
+      <!-- Mobile Events Accordion -->
+      <div class="border-b border-white/10">
+        <button type="button" onclick="toggleMobileAccordion('mob-events')" class="w-full flex items-center justify-between py-3 hover:text-taupe transition">
+          <span data-i18n="nav_events">Events</span>
+          <i id="icon-mob-events" class="fa-solid fa-chevron-down text-[10px] transition-transform"></i>
+        </button>
+        <div id="mob-events" class="accordion-content pl-4 space-y-2.5 pb-2 text-[11px] text-white/75">
+          <a href="#events" onclick="toggleMobileDrawer(); selectCoverflowEvent(0)" class="block py-1 hover:text-white" data-i18n="ev_weddings">Weddings &amp; Receptions</a>
+          <a href="#events" onclick="toggleMobileDrawer(); selectCoverflowEvent(1)" class="block py-1 hover:text-white" data-i18n="ev_birthdays">Birthday Functions</a>
+          <a href="#events" onclick="toggleMobileDrawer(); selectCoverflowEvent(2)" class="block py-1 hover:text-white" data-i18n="ev_corporate">Corporate Events</a>
+          <a href="#events" onclick="toggleMobileDrawer(); selectCoverflowEvent(3)" class="block py-1 hover:text-white" data-i18n="ev_dj">DJ &amp; Live Events</a>
+        </div>
+      </div>
+
+      <!-- Mobile Services Accordion -->
+      <div class="border-b border-white/10">
+        <button type="button" onclick="toggleMobileAccordion('mob-services')" class="w-full flex items-center justify-between py-3 hover:text-taupe transition">
+          <span data-i18n="nav_services">Services</span>
+          <i id="icon-mob-services" class="fa-solid fa-chevron-down text-[10px] transition-transform"></i>
+        </button>
+        <div id="mob-services" class="accordion-content pl-4 space-y-2.5 pb-2 text-[11px] text-white/75">
+          <a href="#services" onclick="toggleMobileDrawer(); selectService(0)" class="block py-1 hover:text-white" data-i18n="srv_sound">Sound &amp; Lighting</a>
+          <a href="#services" onclick="toggleMobileDrawer(); selectService(1)" class="block py-1 hover:text-white" data-i18n="srv_stage">Stage &amp; LED Wall</a>
+          <a href="#services" onclick="toggleMobileDrawer(); selectService(2)" class="block py-1 hover:text-white" data-i18n="srv_flower">Flower &amp; Theme Decoration</a>
+          <a href="#services" onclick="toggleMobileDrawer(); selectService(3)" class="block py-1 hover:text-white" data-i18n="srv_gen">Generators</a>
+          <a href="#services" onclick="toggleMobileDrawer(); selectService(4)" class="block py-1 hover:text-white" data-i18n="srv_photo">Photography</a>
+        </div>
+      </div>
+
+      <a href="#food-menus" onclick="toggleMobileDrawer()" class="block py-3 border-b border-white/10 hover:text-taupe transition" data-i18n="nav_food">Food Menus</a>
+      <a href="#packages" onclick="toggleMobileDrawer()" class="block py-3 border-b border-white/10 hover:text-taupe transition" data-i18n="nav_packages">Packages</a>
+      <a href="#gallery" onclick="toggleMobileDrawer()" class="block py-3 border-b border-white/10 hover:text-taupe transition" data-i18n="nav_gallery">Gallery</a>
+      <a href="#contact" onclick="toggleMobileDrawer()" class="block py-3 border-b border-white/10 hover:text-taupe transition" data-i18n="nav_contact">Contact</a>
+    </div>
+
+    <div class="p-6 border-t border-white/10 space-y-3">
+      <button type="button" onclick="toggleMobileDrawer(); openBookingModal()" class="w-full py-3 rounded-full bg-taupe hover:bg-taupe-deep text-white text-xs uppercase tracking-[0.2em] font-medium transition" data-i18n="cta_book">
+        Book Now
+      </button>
+      <a href="https://wa.me/919876543210?text=Hello%20Kanaga%20Wedding%20Events!" target="_blank" rel="noopener noreferrer"
+        class="w-full py-2.5 rounded-full border border-white/25 flex items-center justify-center gap-2 text-xs uppercase tracking-wider text-white hover:bg-[#25D366] hover:border-[#25D366] transition">
+        <i class="fa-brands fa-whatsapp text-base"></i>
+        <span>WhatsApp</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ==================== 1. HOME: HERO BANNER + TRUST HIGHLIGHTS ==================== -->
+  <section id="home" class="relative min-h-[92vh] flex flex-col justify-between pt-28 pb-24 sm:pb-32 overflow-hidden bg-charcoal">
+    <!-- Full-Bleed Background Image -->
+    <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1920&q=80"
+      onerror="this.src='https://placehold.co/1920x1080/262422/F8F3EE?text=Kanaga+Wedding+Events'"
+      alt="Kanaga Wedding Events Stage & Floral Decor"
+      class="absolute inset-0 w-full h-full object-cover object-center scale-105" />
+    <!-- Dark Editorial Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-b from-charcoal/75 via-charcoal/55 to-charcoal/85"></div>
+
+    <!-- Hero Center Content -->
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center my-auto py-12">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-[#E8C882]/40 text-[#E8C882] text-[10px] sm:text-xs uppercase tracking-[0.24em] mb-4">
+        <i class="fa-solid fa-crown text-[11px]"></i>
+        <span data-i18n="hero_tagline">Dream it... We'll Make it Grand...!</span>
+      </div>
+      <p class="font-signature text-3xl sm:text-4xl text-cream/95 mb-2" data-i18n="hero_script">Make Your Moments More Memorable...!</p>
+      <h1 class="font-editorial text-4xl sm:text-6xl md:text-7xl text-white font-normal tracking-[0.06em] leading-[1.1] uppercase mb-6" data-i18n="hero_title">
+        KANAGA WEDDING<br /><span class="italic font-light">&amp;</span> EVENTS
+      </h1>
+      <p class="max-w-xl mx-auto text-xs sm:text-sm text-cream/85 leading-relaxed font-light tracking-wide mb-9" data-i18n="hero_sub">
+        All Types of Event Management — Luxury Decoration, Stage &amp; LED Wall Setup, Sound &amp; Lighting, Generators, DJ &amp; Live Events, and Authentic South Indian Catering.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <button type="button" onclick="openBookingModal()"
+          class="px-9 py-3.5 rounded-full bg-taupe hover:bg-taupe-deep text-white text-xs uppercase tracking-[0.22em] font-medium shadow-xl transition transform hover:-translate-y-0.5"
+          data-i18n="cta_book">
+          Book Now
+        </button>
+        <a href="#food-menus"
+          class="px-8 py-3.5 rounded-full border border-white/40 hover:bg-white/10 text-white text-xs uppercase tracking-[0.2em] font-medium transition"
+          data-i18n="cta_food">
+          Signature Food Menus
+        </a>
+      </div>
+    </div>
+
+    <!-- Trust Highlights Strip -->
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-4 sm:px-6 mt-6 mb-4">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 bg-charcoal/55 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 text-center">
+        <div class="flex flex-col items-center justify-center px-2 py-1">
+          <i class="fa-solid fa-certificate text-[#E8C882] text-base mb-1.5"></i>
+          <span class="text-xs sm:text-sm font-medium text-white tracking-wide" data-i18n="trust_1">Professional Service</span>
+        </div>
+        <div class="flex flex-col items-center justify-center px-2 py-1 border-l border-white/10">
+          <i class="fa-solid fa-users text-[#E8C882] text-base mb-1.5"></i>
+          <span class="text-xs sm:text-sm font-medium text-white tracking-wide" data-i18n="trust_2">Experienced Team</span>
+        </div>
+        <div class="flex flex-col items-center justify-center px-2 py-1 lg:border-l border-white/10">
+          <i class="fa-solid fa-thumbs-up text-[#E8C882] text-base mb-1.5"></i>
+          <span class="text-xs sm:text-sm font-medium text-white tracking-wide" data-i18n="trust_3">Best Support</span>
+        </div>
+        <div class="flex flex-col items-center justify-center px-2 py-1 border-l border-white/10">
+          <i class="fa-solid fa-crown text-[#E8C882] text-base mb-1.5"></i>
+          <span class="text-xs sm:text-sm font-medium text-white tracking-wide" data-i18n="trust_4">500+ Grand Events</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Signature Curved SVG Wave Divider into Warm Taupe (#9D8C7D) -->
+    <div class="absolute bottom-0 left-0 right-0 leading-none pointer-events-none z-10">
+      <svg viewBox="0 0 1440 110" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-14 sm:h-24" preserveAspectRatio="none">
+        <path d="M0 32C320 112 1060 -28 1440 42V110H0V32Z" fill="#9D8C7D" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- ==================== 1B. WARM TAUPE QUICK OVERVIEW & CAROUSEL ==================== -->
+  <section class="bg-taupe text-white pt-6 pb-20 sm:pb-24 px-4 sm:px-6 relative">
+    <div class="max-w-5xl mx-auto text-center">
+      <p class="font-signature text-3xl sm:text-4xl text-cream mb-1" data-i18n="about_script">About Us</p>
+      <h2 class="font-editorial text-3xl sm:text-5xl uppercase tracking-[0.08em] font-normal mb-5" data-i18n="about_title">
+        ELEVATE YOUR <span class="italic font-light">EVENTS</span>
+      </h2>
+      <p class="max-w-2xl mx-auto text-xs sm:text-sm text-cream/90 leading-relaxed font-light mb-8" data-i18n="about_desc">
+        Kanaga Wedding Events specializes in exquisite event planning, architectural stage design, LED walls, sound &amp; lighting, and authentic South Indian catering.
+      </p>
+
+      <a href="#events"
+        class="inline-block px-7 py-2.5 rounded-full border border-cream/60 hover:bg-cream hover:text-charcoal text-[11px] uppercase tracking-[0.2em] font-medium transition mb-12"
+        data-i18n="cta_explore">
+        Explore Events
+      </a>
+
+      <!-- Featured Editorial Image Carousel -->
+      <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-charcoal/20 aspect-[16/9] sm:aspect-[21/10]">
+        <img id="about-carousel-img"
+          src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1400&q=80"
+          onerror="this.src='https://placehold.co/1400x700/857465/F8F3EE?text=Kanaga+Wedding+Events'"
+          alt="Featured Event Setup"
+          class="w-full h-full object-cover transition-opacity duration-500" />
+        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/70 via-transparent to-transparent p-4 sm:p-6 flex items-end justify-between">
+          <p id="about-carousel-caption" class="text-xs sm:text-sm tracking-widest uppercase text-cream font-medium">Grand Reception Mandapam &amp; Floral Decor</p>
+          <span id="about-carousel-count" class="text-xs text-cream/80 font-mono">01 / 03</span>
+        </div>
+
+        <button type="button" onclick="changeSlide(-1)" aria-label="Previous slide"
+          class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-cream/90 hover:bg-white text-charcoal flex items-center justify-center shadow-lg transition">
+          <i class="fa-solid fa-chevron-left text-xs"></i>
+        </button>
+        <button type="button" onclick="changeSlide(1)" aria-label="Next slide"
+          class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-cream/90 hover:bg-white text-charcoal flex items-center justify-center shadow-lg transition">
+          <i class="fa-solid fa-chevron-right text-xs"></i>
+        </button>
+      </div>
+
+      <!-- Editorial Quote -->
+      <p class="max-w-3xl mx-auto mt-10 text-[11px] sm:text-xs uppercase tracking-[0.2em] text-cream/85 leading-relaxed font-light">
+        "In the tapestry of life, every celebration is a thread woven with joy, warmth, and unforgettable grandeur — crafted with precision by Kanaga Wedding Events."
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== 2. EVENTS SECTION (3D COVERFLOW CAROUSEL) ==================== -->
+  <section id="events" class="py-20 sm:py-24 px-4 sm:px-6 relative overflow-hidden"
+    style="background: radial-gradient(ellipse 90% 70% at 50% 45%, #B88746 0%, #8E6534 45%, #3B2D1F 100%);">
+    <div class="max-w-7xl mx-auto relative z-10">
+      <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10 text-white">
+        <p class="font-signature text-3xl sm:text-4xl text-[#FFE5B4] mb-1" data-i18n="events_script">Curated Celebrations</p>
+        <h2 class="font-editorial text-3xl sm:text-5xl text-white uppercase tracking-[0.08em]" data-i18n="events_title">
+          SIGNATURE <span class="italic font-light">EVENTS</span>
+        </h2>
+        <p class="text-[11px] uppercase tracking-[0.22em] text-white/75 mt-2">
+          Kanaga Wedding Events &bull; Swipe or Tap Any Card
+        </p>
+      </div>
+
+      <!-- 3D Coverflow Stage -->
+      <div class="relative max-w-5xl mx-auto">
+        <button type="button" onclick="stepCoverflow(-1)" aria-label="Previous Event"
+          class="absolute left-1 sm:left-4 top-1/2 -translate-y-1/2 z-40 w-11 h-11 rounded-full bg-charcoal/65 hover:bg-charcoal text-white border border-white/25 backdrop-blur-md flex items-center justify-center shadow-xl transition">
+          <i class="fa-solid fa-chevron-left text-sm"></i>
+        </button>
+        <button type="button" onclick="stepCoverflow(1)" aria-label="Next Event"
+          class="absolute right-1 sm:right-4 top-1/2 -translate-y-1/2 z-40 w-11 h-11 rounded-full bg-charcoal/65 hover:bg-charcoal text-white border border-white/25 backdrop-blur-md flex items-center justify-center shadow-xl transition">
+          <i class="fa-solid fa-chevron-right text-sm"></i>
+        </button>
+
+        <div id="coverflow-stage" class="coverflow-stage">
+          <div id="coverflow-track" class="coverflow-track">
+            <!-- 5 3D Coverflow Cards populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Event Details Bar Below Coverflow -->
+      <div class="max-w-2xl mx-auto text-center mt-4 text-white px-4">
+        <p id="cf-active-desc" class="text-xs sm:text-sm text-cream/90 leading-relaxed font-light min-h-[44px]">
+          Traditional muhurtham mandapams, luxury reception stages, floral walkways, and end-to-end guest hospitality.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-5">
+          <button id="cf-active-cta" type="button" onclick="openBookingModal('Weddings & Receptions')"
+            class="px-8 py-3 rounded-full bg-[#FAF6F0] hover:bg-white text-charcoal text-xs uppercase tracking-[0.2em] font-semibold shadow-xl transition transform hover:-translate-y-0.5"
+            data-i18n="cta_book">
+            Book Now
+          </button>
+          <div id="cf-dots" class="flex items-center gap-2 ml-2"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. SERVICES SECTION (50/50 SPLIT EDITORIAL LAYOUT) ==================== -->
+  <section id="services" class="bg-cream border-b border-border-warm">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 items-stretch">
+      <!-- Left: Interactive Service Selector -->
+      <div class="px-6 sm:px-12 lg:px-16 py-16 sm:py-20 flex flex-col justify-center">
+        <p class="font-signature text-3xl sm:text-4xl text-taupe mb-1" data-i18n="services_script">Our Services</p>
+        <h2 class="font-editorial text-3xl sm:text-5xl text-charcoal uppercase tracking-[0.06em] leading-tight mb-8" data-i18n="services_title">
+          TAILORED SOLUTIONS<br />FOR <span class="italic font-light">EVERY OCCASION</span>
+        </h2>
+
+        <div id="services-list" class="divide-y divide-border-warm border-y border-border-warm">
+          <button type="button" onclick="selectService(0)" class="srv-btn w-full py-4 flex items-center justify-between text-left transition group">
+            <span class="text-xs sm:text-sm uppercase tracking-[0.18em] font-medium" data-i18n="srv_sound">Sound &amp; Lighting</span>
+            <i class="fa-solid fa-arrow-right text-xs opacity-60 group-hover:translate-x-1 transition"></i>
+          </button>
+          <button type="button" onclick="selectService(1)" class="srv-btn w-full py-4 flex items-center justify-between text-left transition group">
+            <span class="text-xs sm:text-sm uppercase tracking-[0.18em] font-medium" data-i18n="srv_stage">Stage &amp; LED Wall</span>
+            <i class="fa-solid fa-arrow-right text-xs opacity-60 group-hover:translate-x-1 transition"></i>
+          </button>
+          <button type="button" onclick="selectService(2)" class="srv-btn w-full py-4 flex items-center justify-between text-left transition group">
+            <span class="text-xs sm:text-sm uppercase tracking-[0.18em] font-medium" data-i18n="srv_flower">Flower &amp; Theme Decoration</span>
+            <i class="fa-solid fa-arrow-right text-xs opacity-60 group-hover:translate-x-1 transition"></i>
+          </button>
+          <button type="button" onclick="selectService(3)" class="srv-btn w-full py-4 flex items-center justify-between text-left transition group">
+            <span class="text-xs sm:text-sm uppercase tracking-[0.18em] font-medium" data-i18n="srv_gen">Generators</span>
+            <i class="fa-solid fa-arrow-right text-xs opacity-60 group-hover:translate-x-1 transition"></i>
+          </button>
+          <button type="button" onclick="selectService(4)" class="srv-btn w-full py-4 flex items-center justify-between text-left transition group">
+            <span class="text-xs sm:text-sm uppercase tracking-[0.18em] font-medium" data-i18n="srv_photo">Photography</span>
+            <i class="fa-solid fa-arrow-right text-xs opacity-60 group-hover:translate-x-1 transition"></i>
+          </button>
+        </div>
+
+        <div class="mt-6">
+          <p id="service-detail-desc" class="text-xs sm:text-sm text-charcoal/75 leading-relaxed mb-5">
+            Concert-grade JBL / Line Array audio, digital mixers, intelligent beam moving heads, warm ambient uplighting, and DJ console production.
+          </p>
+          <button id="service-book-btn" type="button" onclick="openBookingModal('Sound & Lighting')"
+            class="px-7 py-3 rounded-full bg-taupe hover:bg-taupe-deep text-white text-[11px] uppercase tracking-[0.2em] font-medium shadow-md transition"
+            data-i18n="cta_book_service">
+            Book This Service
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Dynamic Service Photography -->
+      <div class="relative min-h-[340px] lg:min-h-[540px] overflow-hidden bg-charcoal">
+        <img id="service-detail-img"
+          src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=80"
+          onerror="this.src='https://placehold.co/1000x800/262422/F8F3EE?text=Kanaga+Services'"
+          alt="Kanaga Event Service"
+          class="w-full h-full object-cover transition-opacity duration-500" />
+        <div class="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-transparent"></div>
+        <div class="absolute bottom-6 left-6 right-6 text-white">
+          <span class="text-[10px] uppercase tracking-[0.25em] text-[#E8C882] block mb-1">Kanaga Production</span>
+          <h3 id="service-detail-title" class="font-editorial text-2xl sm:text-3xl tracking-wide">Sound &amp; Lighting</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3B. SIGNATURE FOOD MENUS (LUXURY RADIAL WHEEL + 3D FLIP CARD) ==================== -->
+  <section id="food-menus" class="food-menu-section py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-border-warm">
+    <!-- Decorative Botanical & Gold Accent Corner SVGs -->
+    <svg class="botanical-top-left" viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g stroke="#C8A56A" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-10 260 C 30 190, 75 120, 155 45" />
+        <path d="M-10 180 C 20 135, 55 85, 95 20" opacity="0.7" />
+        <path d="M38 195 C 12 182, 8 152, 34 142 C 52 154, 54 178, 38 195 Z" />
+        <path d="M68 152 C 42 135, 42 102, 70 92 C 88 108, 86 135, 68 152 Z" />
+        <path d="M104 108 C 82 88, 88 55, 118 50 C 132 70, 124 94, 104 108 Z" />
+        <path d="M138 66 C 128 40, 146 18, 174 22 C 176 46, 160 62, 138 66 Z" />
+        <path d="M55 174 C 85 162, 116 172, 124 196 C 98 206, 70 194, 55 174 Z" />
+        <path d="M88 130 C 118 118, 152 126, 162 150 C 134 160, 104 150, 88 130 Z" />
+        <path d="M122 88 C 154 78, 184 86, 194 108 C 166 118, 138 108, 122 88 Z" />
+      </g>
+    </svg>
+    <svg class="gold-sweep-top-right" viewBox="0 0 280 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M40 -10 C 45 95, 125 145, 290 190" stroke="#C8A56A" stroke-width="1.2" opacity="0.75" />
+      <path d="M72 -10 C 78 78, 150 125, 290 164" stroke="#B08D57" stroke-width="0.9" opacity="0.5" />
+    </svg>
+
+    <div class="relative z-10 max-w-6xl mx-auto">
+      <!-- Centered Editorial Header -->
+      <div class="text-center flex flex-col items-center w-full mb-4 sm:mb-6">
+        <p class="text-[10px] sm:text-xs tracking-[0.26em] text-[#8C6B38] uppercase font-medium">
+          Kanaga Catering &nbsp;|&nbsp; Curated South Indian Feasts
+        </p>
+        <p class="text-sm sm:text-base text-[#2D2620] font-normal tracking-wide mt-2.5">
+          Crafting memorable culinary experiences for
+        </p>
+        <h2 class="font-editorial text-4xl sm:text-5xl md:text-[3.35rem] font-bold text-[#B08D57] leading-none mt-1">
+          Signature Food Menus
+        </h2>
+        <div class="flex justify-center mt-2">
+          <svg width="290" height="34" viewBox="0 0 310 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-60 sm:w-72">
+            <path d="M 14 8 Q 155 44 296 8" stroke="#B08D57" stroke-width="2" stroke-linecap="round" />
+            <circle cx="14" cy="8" r="4.5" fill="#B08D57" />
+            <circle cx="296" cy="8" r="4.5" fill="#B08D57" />
+            <circle cx="96" cy="24" r="2.6" fill="#C8A56A" />
+            <circle cx="214" cy="24" r="2.6" fill="#C8A56A" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Two-Column Hero Showcase: Radial Arc Wheel (Left) + 3D Flip Menu Card (Right) -->
+      <div class="food-showcase-grid">
+        <!-- Left Column: Spin-Style Radial Arc Carousel -->
+        <div class="min-w-0 w-full flex flex-col items-center">
+          <div class="relative w-full -mt-10 sm:-mt-12">
+            <button id="foodPrevBtn" type="button" aria-label="Previous food menu"
+              class="gold-circle-btn absolute left-1 sm:left-3 top-[52%] -translate-y-1/2 z-30">
+              <i class="fa-solid fa-chevron-left text-sm"></i>
+            </button>
+            <button id="foodNextBtn" type="button" aria-label="Next food menu"
+              class="gold-circle-btn absolute right-1 sm:right-3 top-[52%] -translate-y-1/2 z-30">
+              <i class="fa-solid fa-chevron-right text-sm"></i>
+            </button>
+
+            <div id="foodCarouselStage" class="food-carousel-stage">
+              <div class="corner-liquid-glass corner-liquid-glass--left" aria-hidden="true"></div>
+              <div class="corner-liquid-glass corner-liquid-glass--right" aria-hidden="true"></div>
+              <div class="wheel-mask-viewport">
+                <div id="foodWheelPivot" class="wheel-pivot"></div>
+              </div>
+            </div>
+
+            <div id="foodSpotlightPanel" class="spotlight-panel text-center mt-1 sm:mt-2 px-2">
+              <h3 id="foodActiveTitle" class="event-title-cursive-bold text-4xl sm:text-5xl text-[#9E7B42] leading-tight">
+                Birthday / Tiffin Menu
+              </h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Compact 3D Flip Menu Detail Card -->
+        <div class="flex items-center justify-center">
+          <div id="foodFlipCardScene" class="flip-card-scene" role="button" tabindex="0"
+            aria-label="Tap to flip menu card for complete itemized food list">
+            <div class="flip-card-inner">
+              <!-- Front Face -->
+              <div class="flip-card-face flip-card-front card-content-fade" id="foodCardFront">
+                <div class="relative h-[158px] w-full shrink-0 overflow-hidden bg-[#E8DEC8]">
+                  <img id="foodCardImage"
+                    src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=900&q=80"
+                    alt="South Indian Catering Menu"
+                    class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                    onerror="this.src='https://placehold.co/600x400/E8DEC8/8C6B38?text=South+Indian+Feast'" />
+                  <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#1F1A16]/75 via-[#1F1A16]/30 to-transparent pointer-events-none"></div>
+                  <div class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#FFFDF9]/92 backdrop-blur-sm border border-[#C8A56A]/45 shadow-sm">
+                    <span id="foodCardCounter" class="text-[10px] font-semibold tracking-[0.14em] text-[#6E5228]">01 / 04</span>
+                  </div>
+                  <div class="absolute bottom-2.5 left-3.5 right-3.5">
+                    <span id="foodCardTag" class="text-[10px] font-semibold tracking-[0.18em] uppercase text-[#FFFDF9]">SIGNATURE TIFFIN</span>
+                  </div>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-between px-[18px] py-4 text-center bg-[#FFFDF9]">
+                  <div>
+                    <h4 id="foodCardTitle" class="event-title-cursive-bold text-[26px] text-[#9E7B42] leading-[1.15]">
+                      Birthday / Tiffin Menu
+                    </h4>
+                    <p id="foodCardSummary" class="text-[12px] text-[#5A5046] leading-relaxed mt-1.5 line-clamp-3">
+                      A festive South Indian tiffin spread served traditionally on eco-friendly areca plates with dedicated service staff.
+                    </p>
+                  </div>
+                  <div class="mt-2 pt-2.5 border-t border-[#C8A56A]/30">
+                    <div class="inline-flex items-center justify-center gap-1.5 text-[#8C6B38] text-[10px] font-semibold tracking-[0.16em] uppercase">
+                      <span aria-hidden="true">&#8635;</span>
+                      <span>Tap to Flip Details</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Back Face (Itemized Menu List) -->
+              <div class="flip-card-face flip-card-back card-content-fade" id="foodCardBack">
+                <div class="px-4 pt-3.5 pb-2.5 border-b border-[#C8A56A]/35 bg-gradient-to-r from-[#FAF4E8] via-[#FFFDF9] to-[#FAF4E8]">
+                  <div class="flex items-center justify-between gap-2">
+                    <span id="foodBackCounter" class="text-[9.5px] font-semibold tracking-[0.12em] text-[#9E7B42] bg-[#B08D57]/12 px-2 py-0.5 rounded-full">10 ITEMS</span>
+                    <button id="foodFlipBackBtn" type="button" aria-label="Flip card back to front"
+                      class="w-6 h-6 rounded-full flex items-center justify-center text-[#8C6B38] border border-[#C8A56A]/55 hover:bg-[#B08D57]/12 transition-colors cursor-pointer">
+                      <i class="fa-solid fa-rotate-left text-[10px]"></i>
+                    </button>
+                  </div>
+                  <h4 id="foodBackTitle" class="event-title-cursive-bold text-2xl text-[#9E7B42] leading-tight mt-1">
+                    Birthday / Tiffin Menu
+                  </h4>
+                </div>
+                <div class="flex-1 overflow-y-auto luxury-scroll px-4 py-2.5 text-left">
+                  <ul id="foodBackItemList" class="space-y-1.5 text-[11.5px] text-[#2D2620]"></ul>
+                </div>
+                <div class="px-4 py-2.5 border-t border-[#C8A56A]/35 bg-[#FFFDF9]">
+                  <button id="foodBookMenuBtn" type="button"
+                    class="w-full py-2 px-3 rounded-full text-[10px] font-semibold tracking-[0.14em] uppercase text-[#FFFDF9] bg-gradient-to-r from-[#B08D57] via-[#C8A56A] to-[#9E7B42] shadow-sm hover:shadow-md transition-all cursor-pointer">
+                    Book This Menu
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Script Accent -->
+      <div class="flex flex-col items-center mt-8">
+        <div class="flex items-center gap-2 text-[#B08D57]">
+          <span class="tracking-[0.35em] text-[10px] opacity-70">&bull;&bull;&bull;&bull;&bull;</span>
+          <i class="fa-solid fa-heart text-[10px]"></i>
+          <span class="tracking-[0.35em] text-[10px] opacity-70">&bull;&bull;&bull;&bull;&bull;</span>
+        </div>
+        <p class="font-alex-brush text-2xl sm:text-3xl text-[#B08D57]/90 mt-0.5">and so much more</p>
+      </div>
+
+      <!-- 4-Menu Quick-Select Bar -->
+      <nav aria-label="Quick Food Menu Categories" class="mt-5">
+        <div class="grid grid-cols-2 sm:grid-cols-4 items-stretch gap-y-4 sm:gap-y-0 max-w-4xl mx-auto">
+          <button type="button" data-food-menu-index="0" class="food-service-item flex flex-col items-center justify-center text-center">
+            <i class="food-service-icon fa-solid fa-utensils text-xl mb-2"></i>
+            <span class="food-service-label text-[10px] sm:text-[11px] tracking-[0.12em] uppercase text-[#2D2620] font-medium leading-tight">Birthday /<br />Tiffin Menu</span>
+          </button>
+          <button type="button" data-food-menu-index="1" class="food-service-item flex flex-col items-center justify-center text-center">
+            <i class="food-service-icon fa-solid fa-mug-hot text-xl mb-2"></i>
+            <span class="food-service-label text-[10px] sm:text-[11px] tracking-[0.12em] uppercase text-[#2D2620] font-medium leading-tight">Morning<br />Breakfast</span>
+          </button>
+          <button type="button" data-food-menu-index="2" class="food-service-item flex flex-col items-center justify-center text-center">
+            <i class="food-service-icon fa-solid fa-leaf text-xl mb-2"></i>
+            <span class="food-service-label text-[10px] sm:text-[11px] tracking-[0.12em] uppercase text-[#2D2620] font-medium leading-tight">Muhurtham<br />Lunch</span>
+          </button>
+          <button type="button" data-food-menu-index="3" class="food-service-item flex flex-col items-center justify-center text-center">
+            <i class="food-service-icon fa-solid fa-bell-concierge text-xl mb-2"></i>
+            <span class="food-service-label text-[10px] sm:text-[11px] tracking-[0.12em] uppercase text-[#2D2620] font-medium leading-tight">Reception<br />Dinner</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ==================== 4. PACKAGES SECTION ==================== -->
+  <section id="packages" class="py-20 sm:py-24 px-4 sm:px-6 bg-cream">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <p class="font-signature text-3xl sm:text-4xl text-taupe mb-1" data-i18n="pkg_script">Curated Bundles</p>
+        <h2 class="font-editorial text-3xl sm:text-5xl text-charcoal uppercase tracking-[0.08em]" data-i18n="pkg_title">
+          EVENT <span class="italic font-light">PACKAGES</span>
+        </h2>
+      </div>
+
+      <!-- Package Category Tabs -->
+      <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-12">
+        <button type="button" id="tab-wedding" onclick="switchPackageTab('wedding')"
+          class="pkg-tab px-6 py-2.5 rounded-full text-xs uppercase tracking-[0.18em] font-medium border border-taupe transition"
+          data-i18n="tab_wedding">Wedding Tiers</button>
+        <button type="button" id="tab-birthday" onclick="switchPackageTab('birthday')"
+          class="pkg-tab px-6 py-2.5 rounded-full text-xs uppercase tracking-[0.18em] font-medium border border-taupe transition"
+          data-i18n="tab_birthday">Birthday Package</button>
+        <button type="button" id="tab-catering" onclick="switchPackageTab('catering')"
+          class="pkg-tab px-6 py-2.5 rounded-full text-xs uppercase tracking-[0.18em] font-medium border border-taupe transition"
+          data-i18n="tab_catering">Catering Menus</button>
+      </div>
+
+      <!-- Package Cards Grid -->
+      <div id="packages-container" class="grid grid-cols-1 md:grid-cols-3 gap-7 items-start"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. GALLERY & VIDEO REELS ==================== -->
+  <section id="gallery" class="py-20 sm:py-24 px-4 sm:px-6 bg-cream-dark border-y border-border-warm">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <p class="font-signature text-3xl sm:text-4xl text-taupe mb-1" data-i18n="gal_script">Visual Stories</p>
+        <h2 class="font-editorial text-3xl sm:text-5xl text-charcoal uppercase tracking-[0.08em]" data-i18n="gal_title">
+          GALLERY &amp; <span class="italic font-light">REELS</span>
+        </h2>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10">
+        <button type="button" data-gal="all" onclick="filterGallery('all')" class="gal-btn px-5 py-2 rounded-full text-[11px] uppercase tracking-[0.18em] border border-taupe/60 transition">All</button>
+        <button type="button" data-gal="stages" onclick="filterGallery('stages')" class="gal-btn px-5 py-2 rounded-full text-[11px] uppercase tracking-[0.18em] border border-taupe/60 transition">Stages</button>
+        <button type="button" data-gal="lighting" onclick="filterGallery('lighting')" class="gal-btn px-5 py-2 rounded-full text-[11px] uppercase tracking-[0.18em] border border-taupe/60 transition">Lighting</button>
+        <button type="button" data-gal="decor" onclick="filterGallery('decor')" class="gal-btn px-5 py-2 rounded-full text-[11px] uppercase tracking-[0.18em] border border-taupe/60 transition">Decor</button>
+        <button type="button" data-gal="reels" onclick="filterGallery('reels')" class="gal-btn px-5 py-2 rounded-full text-[11px] uppercase tracking-[0.18em] border border-taupe/60 transition">Video Reels</button>
+      </div>
+
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. TESTIMONIALS ==================== -->
+  <section class="py-20 px-4 sm:px-6 bg-cream">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="font-signature text-3xl sm:text-4xl text-taupe mb-1" data-i18n="test_script">Kind Words</p>
+        <h2 class="font-editorial text-3xl sm:text-5xl text-charcoal uppercase tracking-[0.08em]" data-i18n="test_title">
+          HAPPY <span class="italic font-light">CLIENTS</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <div class="bg-white rounded-2xl p-7 border border-border-warm shadow-sm text-center">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=200&q=80"
+            onerror="this.src='https://placehold.co/120x120/9D8C7D/FFFFFF?text=K%26P'"
+            alt="Karthik & Priya" class="w-16 h-16 rounded-full object-cover mx-auto mb-4 border-2 border-taupe/40" />
+          <p class="font-signature text-2xl text-taupe-deep mb-2">Karthik &amp; Priya</p>
+          <p class="text-xs text-charcoal/75 leading-relaxed">"Kanaga Wedding Events transformed our reception hall into a royal floral palace. The LED wall, sound, and banana-leaf lunch were praised by every guest!"</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-7 border border-border-warm shadow-sm text-center">
+          <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=200&q=80"
+            onerror="this.src='https://placehold.co/120x120/9D8C7D/FFFFFF?text=S'"
+            alt="Senthil Kumar" class="w-16 h-16 rounded-full object-cover mx-auto mb-4 border-2 border-taupe/40" />
+          <p class="font-signature text-2xl text-taupe-deep mb-2">Senthil Kumar</p>
+          <p class="text-xs text-charcoal/75 leading-relaxed">"We booked their all-in-one Birthday Function Package—from the 5 Kg Desi Cake and balloon decor to the 130-photo album and tasty tiffin, everything was seamless."</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-7 border border-border-warm shadow-sm text-center">
+          <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=200&q=80"
+            onerror="this.src='https://placehold.co/120x120/9D8C7D/FFFFFF?text=M'"
+            alt="Meenakshi Sundaram" class="w-16 h-16 rounded-full object-cover mx-auto mb-4 border-2 border-taupe/40" />
+          <p class="font-signature text-2xl text-taupe-deep mb-2">Meenakshi Sundaram</p>
+          <p class="text-xs text-charcoal/75 leading-relaxed">"Punctual, experienced team with zero power or sound hiccups thanks to their backup generators and dedicated technical crew."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. CONTACT SECTION ==================== -->
+  <section id="contact" class="py-20 px-4 sm:px-6 bg-cream-dark border-t border-border-warm">
+    <div class="max-w-5xl mx-auto bg-white rounded-3xl border border-border-warm shadow-lg p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      <div>
+        <p class="font-signature text-3xl sm:text-4xl text-taupe mb-1" data-i18n="contact_script">Get in Touch</p>
+        <h2 class="font-editorial text-3xl sm:text-4xl text-charcoal uppercase tracking-[0.06em] mb-4" data-i18n="contact_title">
+          LET'S PLAN YOUR <span class="italic font-light">CELEBRATION</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-charcoal/75 leading-relaxed mb-6">
+          Share your event date, venue, and guest count for a tailored quote on decoration, sound &amp; lighting, LED wall, or catering packages.
+        </p>
+
+        <div class="space-y-3 text-xs sm:text-sm text-charcoal/85 mb-6">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full bg-cream border border-border-warm flex items-center justify-center text-taupe-deep">
+              <i class="fa-solid fa-phone"></i>
+            </span>
+            <span>+91 98765 43210</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full bg-cream border border-border-warm flex items-center justify-center text-taupe-deep">
+              <i class="fa-solid fa-envelope"></i>
+            </span>
+            <span>hello@kanagaweddingevents.in</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full bg-cream border border-border-warm flex items-center justify-center text-taupe-deep">
+              <i class="fa-solid fa-location-dot"></i>
+            </span>
+            <span>Namakkal, Chennai &amp; Across Tamil Nadu</span>
+          </div>
+        </div>
+
+        <a href="https://wa.me/919876543210?text=Hello%20Kanaga%20Wedding%20Events!%20I%20would%20like%20a%20quote." target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs uppercase tracking-[0.16em] font-medium shadow-md transition">
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span>Chat on WhatsApp</span>
+        </a>
+      </div>
+
+      <!-- Inline Quick Inquiry Box -->
+      <form onsubmit="handleInlineContact(event)" class="bg-cream rounded-2xl p-6 sm:p-7 border border-border-warm space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <input type="text" required placeholder="Your Name" class="w-full rounded-xl border border-border-warm bg-white px-4 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-taupe" />
+          <input type="tel" required placeholder="Phone / WhatsApp" class="w-full rounded-xl border border-border-warm bg-white px-4 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-taupe" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <select class="w-full rounded-xl border border-border-warm bg-white px-4 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-taupe">
+            <option>Weddings &amp; Receptions</option>
+            <option>Birthday Function Package</option>
+            <option>Corporate Events</option>
+            <option>DJ &amp; Live Events</option>
+            <option>Catering Food Menus</option>
+          </select>
+          <input type="date" required class="w-full rounded-xl border border-border-warm bg-white px-4 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-taupe" />
+        </div>
+        <textarea rows="3" placeholder="Tell us about your venue, guest count, or package needs..." class="w-full rounded-xl border border-border-warm bg-white px-4 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-taupe resize-none"></textarea>
+        <button type="submit" class="w-full py-3 rounded-full bg-taupe hover:bg-taupe-deep text-white text-xs uppercase tracking-[0.2em] font-medium shadow-md transition" data-i18n="cta_submit">
+          Send Booking Inquiry
+        </button>
+        <p id="inline-contact-msg" class="hidden text-center text-xs text-emerald-700 font-medium pt-1">
+          Thank you! Our Kanaga Wedding Events coordinator will call you shortly.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-charcoal text-cream/80 py-14 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 border-b border-white/10 pb-8">
+      <div class="text-center md:text-left">
+        <div class="flex items-center justify-center md:justify-start gap-2">
+          <i class="fa-solid fa-crown text-[#E8C882] text-base"></i>
+          <span class="font-signature text-4xl text-white">Kanaga Wedding Events</span>
+        </div>
+        <p class="text-xs text-cream/60 mt-1 tracking-wide">Dream it... We'll Make it Grand...! &bull; Decor, Sound, LED Wall &amp; Catering</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-6 text-[11px] uppercase tracking-[0.18em]">
+        <a href="#home" class="hover:text-white transition">Home</a>
+        <a href="#events" class="hover:text-white transition">Events</a>
+        <a href="#services" class="hover:text-white transition">Services</a>
+        <a href="#food-menus" class="hover:text-white transition">Food Menus</a>
+        <a href="#packages" class="hover:text-white transition">Packages</a>
+        <a href="#gallery" class="hover:text-white transition">Gallery</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="#contact" aria-label="Instagram" class="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center hover:bg-taupe hover:border-taupe transition"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#contact" aria-label="Facebook" class="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center hover:bg-taupe hover:border-taupe transition"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center hover:bg-[#25D366] hover:border-[#25D366] transition"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <p class="text-center text-[11px] text-cream/50 mt-6 tracking-wider">
+      &copy; 2026 Kanaga Wedding Events. All rights reserved.
+    </p>
+  </footer>
+
+  <!-- ==================== STICKY FLOATING BOTTOM-RIGHT BAR ==================== -->
+  <div class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5">
+    <a href="https://wa.me/919876543210?text=Hello%20Kanaga%20Wedding%20Events!" target="_blank" rel="noopener noreferrer"
+      aria-label="WhatsApp Quick Chat"
+      class="w-12 h-12 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white flex items-center justify-center shadow-xl transition transform hover:scale-105">
+      <i class="fa-brands fa-whatsapp text-2xl"></i>
+    </a>
+    <button type="button" onclick="openBookingModal()"
+      class="px-5 py-3 rounded-full bg-charcoal hover:bg-taupe-deep text-white text-[11px] uppercase tracking-[0.2em] font-medium shadow-xl border border-white/15 transition"
+      data-i18n="cta_book">
+      Book Now
+    </button>
+  </div>
+
+  <!-- ==================== GALLERY LIGHTBOX MODAL ==================== -->
+  <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/90 backdrop-blur-sm">
+    <div onclick="event.stopPropagation()" class="relative max-w-3xl w-full bg-charcoal rounded-2xl overflow-hidden border border-white/15 shadow-2xl">
+      <button type="button" onclick="closeLightbox()" aria-label="Close preview"
+        class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-charcoal/75 text-white flex items-center justify-center hover:bg-taupe transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <img id="lightbox-img" src="" alt="Gallery Preview" class="w-full max-h-[75vh] object-contain bg-black" />
+      <div class="px-6 py-4 flex items-center justify-between text-white">
+        <div>
+          <p id="lightbox-title" class="font-editorial text-xl"></p>
+          <p id="lightbox-cat" class="text-[11px] uppercase tracking-[0.2em] text-[#E8C882]"></p>
+        </div>
+        <button type="button" onclick="closeLightbox(); openBookingModal(document.getElementById('lightbox-title').textContent)"
+          class="px-5 py-2 rounded-full bg-taupe hover:bg-taupe-deep text-[11px] uppercase tracking-wider">
+          Inquire
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE BOOKING MODAL ==================== -->
+  <div id="booking-modal" onclick="closeBookingModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/75 backdrop-blur-sm">
+    <div onclick="event.stopPropagation()" class="bg-cream w-full max-w-lg rounded-2xl border border-border-warm shadow-2xl overflow-hidden relative animate-fadeIn">
+      <div class="bg-charcoal text-white px-6 py-5 flex items-center justify-between">
+        <div>
+          <p class="font-signature text-2xl text-[#E8C882] leading-none">Kanaga Wedding Events</p>
+          <h3 class="font-editorial text-2xl uppercase tracking-wider mt-1" data-i18n="modal_title">Book Your Event</h3>
+        </div>
+        <button type="button" onclick="closeBookingModal()" aria-label="Close modal" class="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-[10px] uppercase tracking-[0.2em] text-charcoal/70 mb-1">Selected Event / Package</label>
+          <input id="booking-selected" type="text" value="Weddings & Receptions" class="w-full rounded-xl border border-border-warm bg-white px-4 py-2.5 text-sm font-medium text-charcoal focus:outline-none focus:border-taupe" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-[10px] uppercase tracking-[0.2em] text-charcoal/70 mb-1">Your Name</label>
+            <input type="text" required placeholder="Full Name" class="w-full rounded-xl border border-border-warm bg-white px-4 py-2.5 text-sm focus:outline-none focus:border-taupe" />
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase tracking-[0.2em] text-charcoal/70 mb-1">Phone Number</label>
+            <input type="tel" required placeholder="+91 98765 43210" class="w-full rounded-xl border border-border-warm bg-white px-4 py-2.5 text-sm focus:outline-none focus:border-taupe" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-[10px] uppercase tracking-[0.2em] text-charcoal/70 mb-1">Event Date</label>
+            <input type="date" required class="w-full rounded-xl border border-border-warm bg-white px-4 py-2.5 text-sm focus:outline-none focus:border-taupe" />
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase tracking-[0.2em] text-charcoal/70 mb-1">Estimated Guests</label>
+            <input type="number" min="20" placeholder="e.g. 300" class="w-full rounded-xl border border-border-warm bg-white px-4 py-2.5 text-sm focus:outline-none focus:border-taupe" />
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-full bg-taupe hover:bg-taupe-deep text-white text-xs uppercase tracking-[0.2em] font-medium shadow-md transition" data-i18n="cta_submit">
+          Send Booking Inquiry
+        </button>
+      </form>
+
+      <div id="booking-success" class="hidden p-8 text-center">
+        <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-4">
+          <i class="fa-solid fa-check text-2xl"></i>
+        </div>
+        <h4 class="font-editorial text-3xl text-charcoal mb-2">Inquiry Received!</h4>
+        <p class="text-xs sm:text-sm text-charcoal/75 mb-6">
+          Thank you for choosing Kanaga Wedding Events. Our team will contact you shortly with a customized quote.
+        </p>
+        <button type="button" onclick="closeBookingModal()" class="px-7 py-2.5 rounded-full bg-taupe text-white text-xs uppercase tracking-[0.2em]">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    // ---------- 1. BILINGUAL DICTIONARY (EN / தமிழ்) ----------
+    const translations = {
+      en: {
+        nav_home: 'Home',
+        nav_events: 'Events',
+        nav_services: 'Services',
+        nav_food: 'Food Menus',
+        nav_packages: 'Packages',
+        nav_gallery: 'Gallery',
+        nav_contact: 'Contact',
+        cta_book: 'Book Now',
+        cta_food: 'Signature Food Menus',
+        cta_packages: 'View Packages',
+        cta_explore: 'Explore Events',
+        cta_inquire: 'Inquire',
+        cta_book_service: 'Book This Service',
+        cta_submit: 'Send Booking Inquiry',
+        hero_tagline: 'Dream it... We\'ll Make it Grand...!',
+        hero_script: 'Make Your Moments More Memorable...!',
+        hero_title: 'KANAGA WEDDING<br /><span class="italic font-light">&amp;</span> EVENTS',
+        hero_sub: 'All Types of Event Management — Luxury Decoration, Stage & LED Wall Setup, Sound & Lighting, Generators, DJ & Live Events, and Authentic South Indian Catering.',
+        trust_1: 'Professional Service',
+        trust_2: 'Experienced Team',
+        trust_3: 'Best Support',
+        trust_4: '500+ Grand Events',
+        about_script: 'About Us',
+        about_title: 'ELEVATE YOUR <span class="italic font-light">EVENTS</span>',
+        about_desc: 'Kanaga Wedding Events specializes in exquisite event planning, architectural stage design, LED walls, sound & lighting, and authentic South Indian catering.',
+        events_script: 'Curated Celebrations',
+        events_title: 'SIGNATURE <span class="italic font-light">EVENTS</span>',
+        ev_weddings: 'Weddings & Receptions',
+        ev_birthdays: 'Birthday Functions',
+        ev_corporate: 'Corporate Events',
+        ev_dj: 'DJ & Live Events',
+        ev_all: 'All Event Management',
+        ev_weddings_desc: 'Traditional muhurtham mandapams, luxury reception stages, floral walkways, and end-to-end guest hospitality.',
+        ev_birthdays_desc: 'Complete birthday packages with theme backdrop, balloon arch, 5 Kg Desi Cake, photography, hall rent & South Indian tiffin.',
+        ev_corporate_desc: 'Product launches, annual galas, conferences, P3 LED walls, conference audio, and branded stage setups.',
+        ev_dj_desc: 'Concert-grade line array sound, trussing, beam moving heads, cold pyro, CO2 jets, and live bands.',
+        ev_all_desc: 'End-to-end event coordination, stage setup, flower decoration, generators, and dedicated on-site management.',
+        services_script: 'Our Services',
+        services_title: 'TAILORED SOLUTIONS<br />FOR <span class="italic font-light">EVERY OCCASION</span>',
+        srv_sound: 'Sound & Lighting',
+        srv_stage: 'Stage & LED Wall',
+        srv_flower: 'Flower & Theme Decoration',
+        srv_gen: 'Generators',
+        srv_photo: 'Photography',
+        pkg_script: 'Curated Bundles',
+        pkg_title: 'EVENT <span class="italic font-light">PACKAGES</span>',
+        tab_wedding: 'Wedding Tiers',
+        tab_birthday: 'Birthday Package',
+        tab_catering: 'Catering Menus',
+        gal_script: 'Visual Stories',
+        gal_title: 'GALLERY &amp; <span class="italic font-light">REELS</span>',
+        test_script: 'Kind Words',
+        test_title: 'HAPPY <span class="italic font-light">CLIENTS</span>',
+        contact_script: 'Get in Touch',
+        contact_title: 'LET\'S PLAN YOUR <span class="italic font-light">CELEBRATION</span>',
+        modal_title: 'Book Your Event'
+      },
+      ta: {
+        nav_home: 'முகப்பு',
+        nav_events: 'நிகழ்வுகள்',
+        nav_services: 'சேவைகள்',
+        nav_food: 'உணவு வகைகள்',
+        nav_packages: 'தொகுப்புகள்',
+        nav_gallery: 'படத்தொகுப்பு',
+        nav_contact: 'தொடர்பு',
+        cta_book: 'முன்பதிவு',
+        cta_food: 'உணவு பட்டியல்',
+        cta_packages: 'தொகுப்புகள் காண்க',
+        cta_explore: 'நிகழ்வுகளை காண்க',
+        cta_inquire: 'விசாரிக்கவும்',
+        cta_book_service: 'சேவையை முன்பதிவு செய்க',
+        cta_submit: 'விசாரணையை அனுப்பவும்',
+        hero_tagline: 'கனவு காணுங்கள்... பிரம்மாண்டமாக்குவோம்...!',
+        hero_script: 'உங்கள் தருணங்களை மறக்க முடியாததாக்குங்கள்...!',
+        hero_title: 'கனகா வெட்டிங்<br /><span class="italic font-light">&amp;</span> ஈவென்ட்ஸ்',
+        hero_sub: 'அனைத்து விதமான நிகழ்வு மேலாண்மை — மேடை அலங்காரம், எல்.இ.டி திரை, ஒலி & ஒளி அமைப்பு, ஜெனரேட்டர், டிஜே & தென்னிந்திய உணவு வகைகள்.',
+        trust_1: 'தரமான சேவை',
+        trust_2: 'அனுபவமிக்க குழு',
+        trust_3: 'சிறந்த ஆதரவு',
+        trust_4: '500+ பிரம்மாண்ட நிகழ்வுகள்',
+        about_script: 'எங்களை பற்றி',
+        about_title: 'உங்கள் நிகழ்வுகளை <span class="italic font-light">மேம்படுத்துங்கள்</span>',
+        about_desc: 'நேர்த்தியான மேடை அலங்காரம், நவீன ஒலி & ஒளி அமைப்பு, உணவு மற்றும் முழுமையான நிகழ்வு மேலாண்மையில் நாங்கள் நிபுணர்கள்.',
+        events_script: 'சிறப்பு கொண்டாட்டங்கள்',
+        events_title: 'எங்கள் <span class="italic font-light">நிகழ்வுகள்</span>',
+        ev_weddings: 'திருமணம் & வரவேற்பு',
+        ev_birthdays: 'பிறந்தநாள் விழாக்கள்',
+        ev_corporate: 'கார்ப்பரேட் நிகழ்வுகள்',
+        ev_dj: 'டிஜே & நேரலை நிகழ்வுகள்',
+        ev_all: 'அனைத்து நிகழ்வு மேலாண்மை',
+        ev_weddings_desc: 'பாரம்பரிய முகூர்த்த மண்டபம், பிரம்மாண்ட வரவேற்பு மேடை, மலர் அலங்காரம் மற்றும் விருந்தினர் உபசரிப்பு.',
+        ev_birthdays_desc: 'உணவு வகைகள், போட்டோகிராபி, டெக்கரேஷன், 5 கிலோ கேக் மற்றும் மண்டபம் வாடகையுடன் முழுமையான பிறந்தநாள் தொகுப்பு.',
+        ev_corporate_desc: 'தயாரிப்பு அறிமுகம், மாநாடுகள், P3 LED திரை, உயர்தர ஒலி அமைப்பு மற்றும் கார்ப்பரேட் மேடைகள்.',
+        ev_dj_desc: 'கான்சர்ட் தர ஒலி அமைப்பு, டிரஸ்ஸிங், மூவிங் ஹெட் விளக்குகள், கோல்ட் பைரோ மற்றும் நேரலை இசை.',
+        ev_all_desc: 'மேடை அமைப்பு, மலர் அலங்காரம், ஜெனரேட்டர்கள் மற்றும் முழுமையான நிகழ்வு ஒருங்கிணைப்பு.',
+        services_script: 'எங்கள் சேவைகள்',
+        services_title: 'அனைத்து நிகழ்வுகளுக்கும்<br /><span class="italic font-light">சிறப்பு தீர்வுகள்</span>',
+        srv_sound: 'ஒலி & ஒளி அமைப்பு',
+        srv_stage: 'மேடை & எல்.இ.டி திரை',
+        srv_flower: 'மலர் & தீம் அலங்காரம்',
+        srv_gen: 'ஜெனரேட்டர்கள்',
+        srv_photo: 'புகைப்படம் & வீடியோ',
+        pkg_script: 'சிறப்பு தொகுப்புகள்',
+        pkg_title: 'நிகழ்வு <span class="italic font-light">தொகுப்புகள்</span>',
+        tab_wedding: 'திருமண தொகுப்புகள்',
+        tab_birthday: 'பிறந்தநாள் தொகுப்பு',
+        tab_catering: 'உணவு பட்டியல்',
+        gal_script: 'நினைவுகள்',
+        gal_title: 'படத்தொகுப்பு &amp; <span class="italic font-light">ரீல்ஸ்</span>',
+        test_script: 'வாடிக்கையாளர் கருத்து',
+        test_title: 'மகிழ்ச்சியான <span class="italic font-light">வாடிக்கையாளர்கள்</span>',
+        contact_script: 'தொடர்பு கொள்ள',
+        contact_title: 'உங்கள் நிகழ்வை <span class="italic font-light">திட்டமிடுவோம்</span>',
+        modal_title: 'நிகழ்வு முன்பதிவு'
+      }
+    };
+
+    let currentLang = 'en';
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ta' : 'en';
+      document.body.classList.toggle('lang-ta', currentLang === 'ta');
+
+      const enPill = document.getElementById('lang-en');
+      const taPill = document.getElementById('lang-ta');
+      if (currentLang === 'en') {
+        enPill.classList.add('bg-taupe', 'text-white');
+        enPill.classList.remove('text-white/80');
+        taPill.classList.remove('bg-taupe', 'text-white');
+        taPill.classList.add('text-white/80');
+      } else {
+        taPill.classList.add('bg-taupe', 'text-white');
+        taPill.classList.remove('text-white/80');
+        enPill.classList.remove('bg-taupe', 'text-white');
+        enPill.classList.add('text-white/80');
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[currentLang] && translations[currentLang][key]) {
+          el.innerHTML = translations[currentLang][key];
+        }
+      });
+
+      renderCoverflow();
+    }
+
+    // ---------- 2. STICKY HEADER SCROLL EFFECT ----------
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('main-header');
+      if (!header) return;
+      if (window.scrollY > 40) {
+        header.classList.add('bg-charcoal/95', 'backdrop-blur-md', 'shadow-lg', 'py-3');
+        header.classList.remove('bg-transparent', 'py-4');
+      } else {
+        header.classList.remove('bg-charcoal/95', 'backdrop-blur-md', 'shadow-lg', 'py-3');
+        header.classList.add('bg-transparent', 'py-4');
+      }
+    });
+
+    // ---------- 3. MOBILE DRAWER & ACCORDIONS ----------
+    function toggleMobileDrawer() {
+      const drawer = document.getElementById('mobile-drawer');
+      const overlay = document.getElementById('mobile-drawer-overlay');
+      const isOpen = !drawer.classList.contains('translate-x-full');
+      if (isOpen) {
+        drawer.classList.add('translate-x-full');
+        overlay.classList.add('hidden');
+      } else {
+        drawer.classList.remove('translate-x-full');
+        overlay.classList.remove('hidden');
+      }
+    }
+
+    function toggleMobileAccordion(id) {
+      const el = document.getElementById(id);
+      const icon = document.getElementById('icon-' + id);
+      if (!el) return;
+      el.classList.toggle('open');
+      if (icon) icon.classList.toggle('rotate-180');
+    }
+
+    // ---------- 4. ABOUT SECTION CAROUSEL ----------
+    const aboutSlides = [
+      {
+        img: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1400&q=80',
+        caption: 'Grand Reception Mandapam & Floral Decor'
+      },
+      {
+        img: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=80',
+        caption: 'Architectural Stage Lighting & Crystal Chandeliers'
+      },
+      {
+        img: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1400&q=80',
+        caption: 'Bespoke Table Styling & Luxury Banquet Production'
+      }
+    ];
+    let currentSlideIdx = 0;
+
+    function renderSlide() {
+      const img = document.getElementById('about-carousel-img');
+      const caption = document.getElementById('about-carousel-caption');
+      const count = document.getElementById('about-carousel-count');
+      if (!img) return;
+      const slide = aboutSlides[currentSlideIdx];
+      img.src = slide.img;
+      caption.textContent = slide.caption;
+      count.textContent = `0${currentSlideIdx + 1} / 0${aboutSlides.length}`;
+    }
+
+    function changeSlide(delta) {
+      currentSlideIdx = (currentSlideIdx + delta + aboutSlides.length) % aboutSlides.length;
+      renderSlide();
+    }
+
+    // ---------- 5. 3D COVERFLOW EVENTS CAROUSEL ----------
+    const coverflowEvents = [
+      {
+        titleKey: 'ev_weddings',
+        descKey: 'ev_weddings_desc',
+        subtitle: 'Kanaga Royal Decor',
+        bookingName: 'Weddings & Receptions',
+        img: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        titleKey: 'ev_birthdays',
+        descKey: 'ev_birthdays_desc',
+        subtitle: 'Complete Package',
+        bookingName: 'Birthday Functions',
+        img: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        titleKey: 'ev_corporate',
+        descKey: 'ev_corporate_desc',
+        subtitle: 'Galas & LED Walls',
+        bookingName: 'Corporate Events',
+        img: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        titleKey: 'ev_dj',
+        descKey: 'ev_dj_desc',
+        subtitle: 'Sound, Truss & FX',
+        bookingName: 'DJ & Live Events',
+        img: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        titleKey: 'ev_all',
+        descKey: 'ev_all_desc',
+        subtitle: 'Stage & Generators',
+        bookingName: 'All Types Event Management',
+        img: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80'
+      }
+    ];
+    let cfActiveIndex = 0;
+
+    function buildCoverflow() {
+      const track = document.getElementById('coverflow-track');
+      if (!track) return;
+      track.innerHTML = coverflowEvents.map((ev, idx) => `
+        <article class="coverflow-card" data-cf-index="${idx}" onclick="onCoverflowCardClick(${idx})">
+          <img src="${ev.img}" onerror="this.src='https://placehold.co/600x750/262422/E8C882?text=${encodeURIComponent(ev.bookingName)}'"
+            alt="${ev.bookingName}" class="coverflow-card-img" />
+          <div class="coverflow-card-footer">
+            <h3 class="cf-card-title font-editorial text-lg sm:text-xl font-semibold text-white leading-tight truncate w-full">
+              ${translations[currentLang][ev.titleKey] || ev.bookingName}
+            </h3>
+            <p class="text-[11px] text-[#E8C882] tracking-wider mt-0.5 truncate w-full">${ev.subtitle}</p>
+          </div>
+        </article>
+      `).join('');
+
+      const stage = document.getElementById('coverflow-stage');
+      let startX = 0;
+      stage.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) stepCoverflow(dx < 0 ? 1 : -1);
+      }, { passive: true });
+
+      renderCoverflow();
+    }
+
+    function renderCoverflow() {
+      const cards = document.querySelectorAll('.coverflow-card');
+      const total = coverflowEvents.length;
+      const isMobile = window.innerWidth < 640;
+      const xStep = isMobile ? 115 : 175;
+      const xStep2 = isMobile ? 205 : 310;
+
+      cards.forEach((card, idx) => {
+        let offset = idx - cfActiveIndex;
+        if (offset > Math.floor(total / 2)) offset -= total;
+        if (offset < -Math.floor(total / 2)) offset += total;
+
+        const absOff = Math.abs(offset);
+        let tx = 0, tz = 0, ry = 0, scale = 1, opacity = 1, zIndex = 30, brightness = 1;
+
+        if (offset === 0) {
+          tx = 0; tz = 90; ry = 0; scale = 1.05; opacity = 1; zIndex = 30; brightness = 1;
+        } else if (absOff === 1) {
+          tx = offset * xStep; tz = -40; ry = offset * -24; scale = 0.86; opacity = 0.92; zIndex = 20; brightness = 0.78;
+        } else {
+          tx = Math.sign(offset) * xStep2; tz = -140; ry = Math.sign(offset) * -38; scale = 0.72; opacity = 0.72; zIndex = 10; brightness = 0.58;
+        }
+
+        card.style.transform = `translate3d(${tx}px, 0, ${tz}px) rotateY(${ry}deg) scale(${scale})`;
+        card.style.opacity = opacity;
+        card.style.zIndex = zIndex;
+        card.style.filter = `brightness(${brightness})`;
+        card.classList.toggle('is-center', offset === 0);
+
+        const titleEl = card.querySelector('.cf-card-title');
+        if (titleEl) {
+          titleEl.innerHTML = translations[currentLang][coverflowEvents[idx].titleKey] || coverflowEvents[idx].bookingName;
+        }
+      });
+
+      const active = coverflowEvents[cfActiveIndex];
+      const descEl = document.getElementById('cf-active-desc');
+      const ctaEl = document.getElementById('cf-active-cta');
+      const dotsEl = document.getElementById('cf-dots');
+      if (descEl) descEl.innerHTML = translations[currentLang][active.descKey] || '';
+      if (ctaEl) ctaEl.setAttribute('onclick', `openBookingModal('${active.bookingName}')`);
+      if (dotsEl) {
+        dotsEl.innerHTML = coverflowEvents.map((_, i) => `
+          <button type="button" onclick="selectCoverflowEvent(${i})" aria-label="Event ${i + 1}"
+            class="h-2 rounded-full transition-all ${i === cfActiveIndex ? 'w-6 bg-[#FFE5B4]' : 'w-2 bg-white/40 hover:bg-white/70'}"></button>
+        `).join('');
+      }
+    }
+
+    function onCoverflowCardClick(idx) {
+      if (idx === cfActiveIndex) {
+        openBookingModal(coverflowEvents[idx].bookingName);
+      } else {
+        selectCoverflowEvent(idx);
+      }
+    }
+
+    function selectCoverflowEvent(idx) {
+      cfActiveIndex = ((idx % coverflowEvents.length) + coverflowEvents.length) % coverflowEvents.length;
+      renderCoverflow();
+    }
+
+    function stepCoverflow(delta) {
+      selectCoverflowEvent(cfActiveIndex + delta);
+    }
+
+    // ---------- 6. SERVICES 50/50 SPLIT SWITCHER ----------
+    const servicesData = [
+      {
+        title: 'Sound & Lighting',
+        desc: 'Concert-grade JBL / Line Array audio, digital mixers, intelligent beam moving heads, warm ambient uplighting, and DJ console production.',
+        img: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=80'
+      },
+      {
+        title: 'Stage & LED Wall',
+        desc: 'High-brightness P3 indoor/outdoor LED walls, custom multi-tier reception stages, live camera relay feeds, and aluminum box trussing.',
+        img: 'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=1200&q=80'
+      },
+      {
+        title: 'Flower & Theme Decoration',
+        desc: 'Fresh exotic floral mandapams, botanical walkways, pastel drapery, designer photo booths, and custom birthday & wedding theme sets.',
+        img: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80'
+      },
+      {
+        title: 'Generators',
+        desc: 'Silent, acoustic-canopy 62.5 KVA to 250 KVA backup power generators with dedicated on-site electrical technicians for uninterrupted celebrations.',
+        img: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1200&q=80'
+      },
+      {
+        title: 'Photography',
+        desc: 'Candid wedding photography, 4K cinematic drone videography, baby pre-shoots, custom 12x18 family frames, and luxury lay-flat albums.',
+        img: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80'
+      }
+    ];
+
+    function selectService(idx) {
+      const srv = servicesData[idx];
+      if (!srv) return;
+      document.getElementById('service-detail-title').textContent = srv.title;
+      document.getElementById('service-detail-desc').textContent = srv.desc;
+      document.getElementById('service-detail-img').src = srv.img;
+      document.getElementById('service-book-btn').setAttribute('onclick', `openBookingModal('${srv.title}')`);
+
+      document.querySelectorAll('.srv-btn').forEach((btn, i) => {
+        if (i === idx) {
+          btn.classList.add('text-taupe-deep', 'pl-2');
+          btn.classList.remove('text-charcoal/80');
+        } else {
+          btn.classList.remove('text-taupe-deep', 'pl-2');
+          btn.classList.add('text-charcoal/80');
+        }
+      });
+    }
+
+    // ---------- 7. PACKAGES TABS & EXPANDABLE ACCORDIONS ----------
+    const packagesData = {
+      wedding: [
+        {
+          script: 'Tier 01',
+          title: 'SILVER WEDDING',
+          subtitle: 'Elegant essentials for intimate weddings and traditional muhurthams.',
+          img: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80',
+          featured: false,
+          included: [
+            'Traditional Floral Muhurtham Stage Decor',
+            'Entrance Arch & Welcome Name Board',
+            'Standard Hall Sound & Warm LED Uplighting',
+            'Traditional Photography & HD Video Coverage'
+          ],
+          pricing: 'Starting from ₹1,25,000 — Customizable based on venue size.'
+        },
+        {
+          script: 'Tier 02 • Most Popular',
+          title: 'GOLD WEDDING',
+          subtitle: 'Grand reception stage, P3 LED wall, and full floral & audio production.',
+          img: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80',
+          featured: true,
+          included: [
+            'Designer 40ft Reception & Muhurtham Stage Decor',
+            '12x8 ft P3 LED Wall with Live Camera Feed',
+            'Line Array Sound, Moving Heads & Cold Pyro Entry',
+            'Candid + Traditional Photo, 4K Film & Silent Generator'
+          ],
+          pricing: 'Starting from ₹2,75,000 — Includes dedicated event manager.'
+        },
+        {
+          script: 'Tier 03',
+          title: 'ROYAL WEDDING',
+          subtitle: 'All-inclusive architectural luxury decor, live music & full hospitality.',
+          img: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80',
+          featured: false,
+          included: [
+            'Custom Palace-Theme Mandapam & Imported Exotic Florals',
+            'Dual P3 LED Walls, Full Truss Rigging & Concert Sound',
+            'Complete Catering Coordination & Guest Hospitality Desk',
+            'Drone 4K Cinema, Pre-Wedding Shoot & 125 KVA Backup Generator'
+          ],
+          pricing: 'Starting from ₹5,50,000 — Fully bespoke luxury production.'
+        }
+      ],
+      birthday: [
+        {
+          script: 'Kanaga Special Bundle',
+          title: 'BIRTHDAY FUNCTION PACKAGE',
+          subtitle: 'Complete all-in-one package: Food, Photography, Decoration, 5 Kg Cake & Hall Rent.',
+          img: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80',
+          featured: true,
+          included: [
+            'Food (உணவு வகைகள்): Dry Jamun (1), Idli (2), Onion Uthappam (1), Parotta (1), Kadamba Sambar, 2 Chutneys (Coconut & Kara), Veg Kurma, 300ml Water Bottle, Areca Plate & 4 Service Staff',
+            'Photography (போட்டோகிராபி): 12×18 Family Photo Frame, Photo Album (130 Photos) & Baby Pre-Photo Shoot',
+            'Decoration (டெக்கரேஷன்): Stage, Table, Balloon Arch, Cake Table & Custom Name Board',
+            'Cake (கேக்): 5 Kg Desi Cake Included',
+            'Hall Rent (மண்டபம் வாடகை): Hall Rent + Cleaning + EB (Electricity)'
+          ],
+          pricing: 'All-Inclusive Kanaga Birthday Bundle — Contact for customized guest count pricing.'
+        }
+      ],
+      catering: [
+        {
+          script: 'Morning Feast',
+          title: 'WEDDING BREAKFAST',
+          subtitle: 'Authentic Tamil wedding morning tiffin & aromatic filter coffee.',
+          img: 'https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=800&q=80',
+          featured: false,
+          included: [
+            'Kesari / Kasi Halwa, Soft Idli & Crispy Medu Vadai',
+            'Ghee Ven Pongal & Poori with Potato Masala',
+            'Mini Dosa / Uthappam with Tiffin Sambar & 2 Chutneys',
+            'Authentic Brass-Dabara Filter Coffee'
+          ],
+          pricing: 'Per-plate pricing tailored to guest count (100 to 5,000+ guests).'
+        },
+        {
+          script: 'Traditional Virundhu',
+          title: 'MUHURTHAM LUNCH',
+          subtitle: 'Ceremonial 17-item banana-leaf wedding feast served with warmth.',
+          img: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80',
+          featured: true,
+          included: [
+            'Welcome Drink, Paal/Elaneer Payasam & Mysore Pak / Laddu',
+            'Vadai, Variety Rice / Veg Biryani, 2 Poriyals, Kootu & Avial',
+            'Steamed Rice, Ghee Paruppu, Sambar, Vatha Kuzhambu & Rasam',
+            'Curd, Appalam, Pickle, Banana & Vethalai Paakku'
+          ],
+          pricing: 'Traditional Leaf Service with uniformed serving staff.'
+        },
+        {
+          script: 'Grand Banquet',
+          title: 'RECEPTION DINNER',
+          subtitle: 'Buffet & live counters for evening wedding receptions.',
+          img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80',
+          featured: false,
+          included: [
+            'Welcome Drinks & Sizzling Veg / Non-Veg Starters',
+            'Naan / Romali Roti with Rich Paneer Gravy',
+            'Fragrant Veg / Non-Veg Biryani with Onion Raita',
+            'Live Dosa / Appam / Parotta Stations, Ice Cream & Sweet Beeda'
+          ],
+          pricing: 'Custom Veg & Non-Veg live counter combinations available.'
+        }
+      ]
+    };
+
+    function switchPackageTab(tabKey) {
+      document.querySelectorAll('.pkg-tab').forEach((btn) => {
+        if (btn.id === 'tab-' + tabKey) {
+          btn.classList.add('bg-taupe', 'text-white', 'shadow-md');
+          btn.classList.remove('bg-transparent', 'text-charcoal');
+        } else {
+          btn.classList.remove('bg-taupe', 'text-white', 'shadow-md');
+          btn.classList.add('bg-transparent', 'text-charcoal');
+        }
+      });
+
+      const list = packagesData[tabKey] || [];
+      const container = document.getElementById('packages-container');
+      container.className = list.length === 1
+        ? 'grid grid-cols-1 max-w-2xl mx-auto gap-7'
+        : 'grid grid-cols-1 md:grid-cols-3 gap-7 items-start';
+
+      container.innerHTML = list.map((pkg, idx) => {
+        const incId = `pkg-inc-${tabKey}-${idx}`;
+        const prcId = `pkg-prc-${tabKey}-${idx}`;
+        return `
+          <div class="bg-white rounded-2xl overflow-hidden border ${pkg.featured ? 'border-taupe ring-2 ring-taupe/20 shadow-xl' : 'border-border-warm shadow-sm'} flex flex-col">
+            <div class="relative h-52 overflow-hidden bg-charcoal">
+              <img src="${pkg.img}" onerror="this.src='https://placehold.co/600x400/9D8C7D/FFFFFF?text=${encodeURIComponent(pkg.title)}'"
+                alt="${pkg.title}" class="w-full h-full object-cover" />
+              ${pkg.featured ? '<span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-taupe text-white text-[10px] uppercase tracking-widest font-semibold shadow">Featured</span>' : ''}
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <p class="font-signature text-2xl text-taupe leading-none mb-1">${pkg.script}</p>
+              <h3 class="font-editorial text-2xl font-semibold text-charcoal tracking-wide uppercase">${pkg.title}</h3>
+              <p class="text-xs text-charcoal/70 mt-1.5 mb-5 leading-relaxed">${pkg.subtitle}</p>
+
+              <!-- What's Included Accordion -->
+              <div class="border-t border-border-warm">
+                <button type="button" onclick="togglePkgAccordion('${incId}')" class="w-full py-3 flex items-center justify-between text-xs uppercase tracking-[0.16em] font-medium text-charcoal hover:text-taupe-deep">
+                  <span>What's Included</span>
+                  <i id="icon-${incId}" class="fa-solid fa-chevron-down text-[10px] transition-transform ${pkg.featured ? 'rotate-180' : ''}"></i>
+                </button>
+                <div id="${incId}" class="accordion-content ${pkg.featured ? 'open' : ''}">
+                  <ul class="pb-3 space-y-2 text-xs text-charcoal/80">
+                    ${pkg.included.map((item) => `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-taupe mt-0.5 text-[10px]"></i><span>${item}</span></li>`).join('')}
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Pricing Accordion -->
+              <div class="border-y border-border-warm mb-6">
+                <button type="button" onclick="togglePkgAccordion('${prcId}')" class="w-full py-3 flex items-center justify-between text-xs uppercase tracking-[0.16em] font-medium text-charcoal hover:text-taupe-deep">
+                  <span>Pricing</span>
+                  <i id="icon-${prcId}" class="fa-solid fa-chevron-down text-[10px] transition-transform"></i>
+                </button>
+                <div id="${prcId}" class="accordion-content">
+                  <p class="pb-3 text-xs text-taupe-deep font-medium">${pkg.pricing}</p>
+                </div>
+              </div>
+
+              <button type="button" onclick="openBookingModal('${pkg.title}')"
+                class="mt-auto w-full py-3 rounded-full bg-taupe hover:bg-taupe-deep text-white text-[11px] uppercase tracking-[0.2em] font-medium transition">
+                Inquire Now
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function togglePkgAccordion(id) {
+      const el = document.getElementById(id);
+      const icon = document.getElementById('icon-' + id);
+      if (!el) return;
+      el.classList.toggle('open');
+      if (icon) icon.classList.toggle('rotate-180');
+    }
+
+    // ---------- 8. GALLERY & VIDEO REELS ----------
+    const galleryItems = [
+      { title: 'Royal Floral Mandapam', cat: 'stages', isReel: false, img: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80' },
+      { title: 'Concert Truss & Moving Heads', cat: 'lighting', isReel: false, img: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80' },
+      { title: 'Grand Reception Entry Reel', cat: 'reels', isReel: true, img: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80' },
+      { title: 'Botanical Walkway & Candles', cat: 'decor', isReel: false, img: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80' },
+      { title: 'DJ Night & Cold Pyro Reel', cat: 'reels', isReel: true, img: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80' },
+      { title: 'P3 LED Wall Stage Setup', cat: 'stages', isReel: false, img: 'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=800&q=80' }
+    ];
+
+    function filterGallery(cat) {
+      document.querySelectorAll('.gal-btn').forEach((btn) => {
+        if (btn.getAttribute('data-gal') === cat) {
+          btn.classList.add('bg-taupe', 'text-white', 'border-taupe');
+          btn.classList.remove('text-charcoal');
+        } else {
+          btn.classList.remove('bg-taupe', 'text-white', 'border-taupe');
+          btn.classList.add('text-charcoal');
+        }
+      });
+
+      const items = cat === 'all' ? galleryItems : galleryItems.filter((item) => item.cat === cat);
+      const grid = document.getElementById('gallery-grid');
+      grid.innerHTML = items.map((item) => `
+        <div onclick="openLightbox('${item.img}', '${item.title.replace(/'/g, "\\'")}', '${item.cat}')"
+          class="group relative rounded-2xl overflow-hidden bg-charcoal cursor-pointer shadow-md ${item.isReel ? 'aspect-[4/5]' : 'aspect-[4/3]'}">
+          <img src="${item.img}" onerror="this.src='https://placehold.co/800x600/262422/F8F3EE?text=Kanaga+Gallery'"
+            alt="${item.title}" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent flex flex-col justify-end p-5">
+            ${item.isReel ? '<span class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/20 backdrop-blur-md border border-white/40 text-white flex items-center justify-center"><i class="fa-solid fa-play text-xs ml-0.5"></i></span>' : ''}
+            <span class="text-[10px] uppercase tracking-[0.2em] text-[#E8C882]">${item.cat}</span>
+            <h3 class="font-editorial text-xl text-white">${item.title}</h3>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openLightbox(img, title, cat) {
+      document.getElementById('lightbox-img').src = img;
+      document.getElementById('lightbox-title').textContent = title;
+      document.getElementById('lightbox-cat').textContent = cat;
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ---------- 9. BOOKING MODAL & INLINE CONTACT ----------
+    function openBookingModal(preselect) {
+      const input = document.getElementById('booking-selected');
+      if (preselect && input) input.value = preselect;
+      document.getElementById('booking-form').classList.remove('hidden');
+      document.getElementById('booking-success').classList.add('hidden');
+      const modal = document.getElementById('booking-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      document.getElementById('booking-form').classList.add('hidden');
+      document.getElementById('booking-success').classList.remove('hidden');
+    }
+
+    function handleInlineContact(e) {
+      e.preventDefault();
+      e.target.reset();
+      const msg = document.getElementById('inline-contact-msg');
+      msg.classList.remove('hidden');
+      setTimeout(() => msg.classList.add('hidden'), 5000);
+    }
+
+    // ---------- 10. LUXURY FOOD MENU RADIAL WHEEL & 3D FLIP CARD ENGINE ----------
+    (function initFoodMenuShowcase() {
+      const FOOD_MENUS = [
+        {
+          title: 'Birthday / Tiffin Menu',
+          tag: 'SIGNATURE TIFFIN',
+          summary: 'A festive South Indian tiffin spread served traditionally on eco-friendly areca plates with dedicated service staff.',
+          image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=900&q=80',
+          items: [
+            'Dry Jamun (1)', 'Idli (2)', 'Onion Uthappam (1)', 'Parotta (1)',
+            'Kadamba Sambar', '2 Chutneys (Coconut & Kara)', 'Veg Kurma',
+            '300 ml Water Bottle', 'Areca Plate (பாக்குமட்டை தட்டு)', 'Service Staff (4-person)'
+          ]
+        },
+        {
+          title: 'Wedding Morning Breakfast',
+          tag: 'MORNING FEAST',
+          summary: 'A hearty traditional Tamil wedding breakfast featuring warm ghee ven pongal, crispy medu vadai, and authentic filter coffee.',
+          image: 'https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=900&q=80',
+          items: [
+            'Sweet (Kesari or Kasi Halwa)', 'Idli', 'Medu Vadai', 'Ghee Ven Pongal',
+            'Poori with Potato Masala', 'Mini Dosa / Uthappam', 'Tiffin Sambar',
+            '2 Chutneys', 'Filter Coffee'
+          ]
+        },
+        {
+          title: 'Muhurtham Banana-Leaf Lunch',
+          tag: 'TRADITIONAL VIRUNDHU',
+          summary: 'A ceremonial multi-course Tamil wedding feast served on fresh banana leaves, from rich Payasam to Vethalai Paakku.',
+          image: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=900&q=80',
+          items: [
+            'Welcome Drink', 'Payasam (Paal / Elaneer / Paruppu)', 'Sweet (Mysore Pak / Laddu)',
+            'Vadai', 'Variety Rice or Veg Biryani', '2 Poriyals', 'Kootu', 'Avial',
+            'Steamed Rice with Ghee & Paruppu', 'Sambar', 'Vatha Kuzhambu', 'Rasam',
+            'Curd / Buttermilk', 'Appalam', 'Pickle', 'Banana', 'Vethalai Paakku'
+          ]
+        },
+        {
+          title: 'Reception Dinner & Live Counters',
+          tag: 'GRAND BANQUET',
+          summary: 'An extravagant evening banquet pairing sizzling starters, fragrant biryanis, and interactive live dosa, appam & parotta stations.',
+          image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=900&q=80',
+          items: [
+            'Welcome Drinks', 'Starters (Paneer/Gobi 65 or Chicken 65/Mutton Kola)',
+            'North Indian Breads (Naan/Romali Roti) with Paneer Gravy',
+            'Veg/Non-Veg Biryani with Raita', 'Live Dosa / Appam / Parotta Counters',
+            'Ice Cream', 'Sweet Beeda'
+          ]
+        }
+      ];
+
+      const WHEEL_SLICES = [...FOOD_MENUS, ...FOOD_MENUS];
+      const SLICE_COUNT = WHEEL_SLICES.length;
+      const MENU_COUNT = FOOD_MENUS.length;
+      const STEP_DEG = 360 / SLICE_COUNT;
+      const FRICTION = 0.93;
+      const SNAP_STRENGTH = 0.11;
+
+      let wheelConfig = { rIn: 310, rOut: 505, pivotTop: -195, wedgeSpanDeg: 35.5, cornerRadius: 22 };
+      let currentAngle = 0, targetAngle = 0, velocity = 0;
+      let isDragging = false, dragMoved = false, dragStartX = 0, lastDragX = 0, lastDragTime = 0, isSnapping = true;
+      let activeSliceIndex = 0, activeMenuIndex = 0;
+      const sliceElements = [];
+
+      const stageEl = document.getElementById('foodCarouselStage');
+      const pivotEl = document.getElementById('foodWheelPivot');
+      const prevBtn = document.getElementById('foodPrevBtn');
+      const nextBtn = document.getElementById('foodNextBtn');
+      const spotlightPanel = document.getElementById('foodSpotlightPanel');
+      const activeTitleEl = document.getElementById('foodActiveTitle');
+      const serviceButtons = document.querySelectorAll('[data-food-menu-index]');
+
+      const flipCardScene = document.getElementById('foodFlipCardScene');
+      const cardFront = document.getElementById('foodCardFront');
+      const cardBack = document.getElementById('foodCardBack');
+      const cardImage = document.getElementById('foodCardImage');
+      const cardCounter = document.getElementById('foodCardCounter');
+      const cardTag = document.getElementById('foodCardTag');
+      const cardTitle = document.getElementById('foodCardTitle');
+      const cardSummary = document.getElementById('foodCardSummary');
+      const backCounter = document.getElementById('foodBackCounter');
+      const backTitle = document.getElementById('foodBackTitle');
+      const backItemList = document.getElementById('foodBackItemList');
+      const bookMenuBtn = document.getElementById('foodBookMenuBtn');
+      const flipBackBtn = document.getElementById('foodFlipBackBtn');
+
+      if (!stageEl || !pivotEl) return;
+
+      function polarToXY(radius, angleDegFromBottom) {
+        const rad = (angleDegFromBottom * Math.PI) / 180;
+        return { x: radius * Math.sin(rad), y: radius * Math.cos(rad) };
+      }
+
+      function createRoundedWedgePath(rIn, rOut, spanDeg, cr) {
+        const half = spanDeg / 2;
+        const dAngleIn = (cr / rIn) * (180 / Math.PI);
+        const dAngleOut = (cr / rOut) * (180 / Math.PI);
+        const p1 = polarToXY(rIn + cr, -half), p2 = polarToXY(rIn, -half), p3 = polarToXY(rIn, -half + dAngleIn);
+        const p4 = polarToXY(rIn, half - dAngleIn), p5 = polarToXY(rIn, half), p6 = polarToXY(rIn + cr, half);
+        const p7 = polarToXY(rOut - cr, half), p8 = polarToXY(rOut, half), p9 = polarToXY(rOut, half - dAngleOut);
+        const p10 = polarToXY(rOut, -half + dAngleOut), p11 = polarToXY(rOut, -half), p12 = polarToXY(rOut - cr, -half);
+        return [
+          `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)}`,
+          `Q ${p2.x.toFixed(2)} ${p2.y.toFixed(2)} ${p3.x.toFixed(2)} ${p3.y.toFixed(2)}`,
+          `A ${rIn} ${rIn} 0 0 0 ${p4.x.toFixed(2)} ${p4.y.toFixed(2)}`,
+          `Q ${p5.x.toFixed(2)} ${p5.y.toFixed(2)} ${p6.x.toFixed(2)} ${p6.y.toFixed(2)}`,
+          `L ${p7.x.toFixed(2)} ${p7.y.toFixed(2)}`,
+          `Q ${p8.x.toFixed(2)} ${p8.y.toFixed(2)} ${p9.x.toFixed(2)} ${p9.y.toFixed(2)}`,
+          `A ${rOut} ${rOut} 0 0 1 ${p10.x.toFixed(2)} ${p10.y.toFixed(2)}`,
+          `Q ${p11.x.toFixed(2)} ${p11.y.toFixed(2)} ${p12.x.toFixed(2)} ${p12.y.toFixed(2)}`,
+          'Z'
+        ].join(' ');
+      }
+
+      function computeResponsiveConfig() {
+        const w = window.innerWidth;
+        if (w < 640) wheelConfig = { rIn: 235, rOut: 400, pivotTop: -130, wedgeSpanDeg: 35.5, cornerRadius: 18 };
+        else if (w < 1280) wheelConfig = { rIn: 285, rOut: 475, pivotTop: -175, wedgeSpanDeg: 35.5, cornerRadius: 21 };
+        else wheelConfig = { rIn: 315, rOut: 520, pivotTop: -200, wedgeSpanDeg: 35.5, cornerRadius: 23 };
+      }
+
+      function buildWheel() {
+        computeResponsiveConfig();
+        pivotEl.style.top = `${wheelConfig.pivotTop}px`;
+        pivotEl.innerHTML = '';
+        sliceElements.length = 0;
+
+        const { rIn, rOut, wedgeSpanDeg, cornerRadius } = wheelConfig;
+        const wedgePath = createRoundedWedgePath(rIn, rOut, wedgeSpanDeg, cornerRadius);
+        const maxX = Math.ceil(rOut * Math.sin(((wedgeSpanDeg / 2) * Math.PI) / 180)) + 16;
+        const minY = Math.floor(rIn * Math.cos(((wedgeSpanDeg / 2) * Math.PI) / 180)) - 16;
+        const maxY = rOut + 16;
+        const svgW = maxX * 2, svgH = maxY - minY;
+
+        WHEEL_SLICES.forEach((menu, idx) => {
+          const slice = document.createElement('div');
+          slice.className = 'wheel-slice';
+          slice.style.transform = `rotate(${idx * STEP_DEG}deg)`;
+          const clipId = `food-wedge-clip-${idx}`, gradId = `food-wedge-grad-${idx}`;
+          slice.innerHTML = `
+            <svg class="wedge-svg" width="${svgW}" height="${svgH}" viewBox="${-maxX} ${minY} ${svgW} ${svgH}"
+              style="position:absolute; left:${-maxX}px; top:${minY}px;">
+              <defs>
+                <clipPath id="${clipId}"><path d="${wedgePath}" /></clipPath>
+                <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#D8BC8C" /><stop offset="100%" stop-color="#9A7844" />
+                </linearGradient>
+              </defs>
+              <path d="${wedgePath}" fill="url(#${gradId})" />
+              <image href="${menu.image}" x="${-maxX}" y="${minY}" width="${svgW}" height="${svgH}"
+                preserveAspectRatio="xMidYMid slice" clip-path="url(#${clipId})" />
+              <path d="${wedgePath}" fill="rgba(45, 38, 32, 0.08)" pointer-events="none" />
+              <path class="wedge-border" d="${wedgePath}" fill="none" stroke="#C8A56A" stroke-width="2" />
+            </svg>
+            <div class="wedge-mini-label hidden md:block" style="top:${rOut + 10}px;">
+              <span class="font-alex-brush text-xl font-bold tracking-wide text-[#8C6B38]/90 bg-[#FAF6F0]/85 px-3 py-0.5 rounded-full">
+                ${menu.title}
+              </span>
+            </div>`;
+          slice.addEventListener('click', () => { if (!dragMoved) spinToSliceIndex(idx); });
+          pivotEl.appendChild(slice);
+          sliceElements.push(slice);
+        });
+        updateActiveUI(activeSliceIndex, false);
+      }
+
+      function normalizeSliceIndex(angle) {
+        return ((Math.round(-angle / STEP_DEG) % SLICE_COUNT) + SLICE_COUNT) % SLICE_COUNT;
+      }
+
+      function spinToSliceIndex(sliceIdx) {
+        isSnapping = true; velocity = 0;
+        const desiredMod = ((-sliceIdx * STEP_DEG) % 360 + 360) % 360;
+        const currentMod = ((currentAngle % 360) + 360) % 360;
+        let delta = desiredMod - currentMod;
+        if (delta > 180) delta -= 360;
+        if (delta < -180) delta += 360;
+        targetAngle = currentAngle + delta;
+      }
+
+      function spinToMenuIndex(menuIdx) {
+        const getDelta = (sIdx) => {
+          const desiredMod = ((-sIdx * STEP_DEG) % 360 + 360) % 360;
+          const currentMod = ((currentAngle % 360) + 360) % 360;
+          let d = desiredMod - currentMod;
+          if (d > 180) d -= 360;
+          if (d < -180) d += 360;
+          return d;
+        };
+        const dA = getDelta(menuIdx), dB = getDelta(menuIdx + MENU_COUNT);
+        spinToSliceIndex(Math.abs(dA) <= Math.abs(dB) ? menuIdx : menuIdx + MENU_COUNT);
+      }
+
+      function spinByStep(direction) {
+        isSnapping = true; velocity = 0;
+        targetAngle = Math.round(targetAngle / STEP_DEG) * STEP_DEG + direction * STEP_DEG;
+      }
+
+      function renderCardContent(menuIdx) {
+        const menu = FOOD_MENUS[menuIdx];
+        cardImage.src = menu.image;
+        cardImage.alt = menu.title;
+        cardCounter.textContent = `${String(menuIdx + 1).padStart(2, '0')} / ${String(MENU_COUNT).padStart(2, '0')}`;
+        cardTag.textContent = menu.tag;
+        cardTitle.textContent = menu.title;
+        cardSummary.textContent = menu.summary;
+        backCounter.textContent = `${menu.items.length} ITEMS`;
+        backTitle.textContent = menu.title;
+        backItemList.innerHTML = menu.items.map((item) => `
+          <li class="flex items-start gap-2.5 leading-snug">
+            <span class="mt-1.5 w-1.5 h-1.5 rotate-45 bg-[#B08D57] shrink-0 inline-block"></span>
+            <span>${item}</span>
+          </li>`).join('');
+      }
+
+      function updateActiveUI(newSliceIdx, animateText) {
+        activeSliceIndex = newSliceIdx;
+        activeMenuIndex = newSliceIdx % MENU_COUNT;
+        const menu = FOOD_MENUS[activeMenuIndex];
+
+        sliceElements.forEach((el, idx) => {
+          const isCurrent = idx === newSliceIdx;
+          el.classList.toggle('is-active', isCurrent);
+          const miniLabel = el.querySelector('.wedge-mini-label');
+          if (miniLabel) miniLabel.style.opacity = isCurrent ? '0' : '1';
+        });
+
+        serviceButtons.forEach((btn) => {
+          btn.classList.toggle('is-active', Number(btn.dataset.foodMenuIndex) === activeMenuIndex);
+        });
+
+        if (animateText && flipCardScene.classList.contains('is-flipped')) {
+          flipCardScene.classList.remove('is-flipped');
+        }
+
+        const apply = () => {
+          activeTitleEl.textContent = menu.title;
+          renderCardContent(activeMenuIndex);
+        };
+
+        if (animateText) {
+          spotlightPanel.classList.add('is-updating');
+          cardFront.classList.add('is-updating');
+          cardBack.classList.add('is-updating');
+          setTimeout(() => {
+            apply();
+            spotlightPanel.classList.remove('is-updating');
+            cardFront.classList.remove('is-updating');
+            cardBack.classList.remove('is-updating');
+          }, 120);
+        } else {
+          apply();
+        }
+      }
+
+      function animateWheel() {
+        if (!isDragging) {
+          if (isSnapping) {
+            const diff = targetAngle - currentAngle;
+            currentAngle = Math.abs(diff) > 0.04 ? currentAngle + diff * SNAP_STRENGTH : targetAngle;
+          } else {
+            currentAngle += velocity;
+            velocity *= FRICTION;
+            if (Math.abs(velocity) < 0.18) {
+              velocity = 0; isSnapping = true;
+              targetAngle = Math.round(currentAngle / STEP_DEG) * STEP_DEG;
+            }
+          }
+        }
+        pivotEl.style.transform = `translate3d(0, 0, 0) rotate(${currentAngle.toFixed(3)}deg)`;
+        for (let i = 0; i < sliceElements.length; i++) {
+          let relAngle = ((i * STEP_DEG + currentAngle) % 360 + 540) % 360 - 180;
+          const absAngle = Math.abs(relAngle);
+          let opacity = 1;
+          if (absAngle > 38) {
+            const t = Math.min(1, (absAngle - 38) / (75 - 38));
+            opacity = 1 - t * t * (3 - 2 * t);
+          }
+          sliceElements[i].style.opacity = opacity.toFixed(3);
+          sliceElements[i].style.pointerEvents = opacity < 0.08 ? 'none' : 'auto';
+        }
+        const nearest = normalizeSliceIndex(currentAngle);
+        if (nearest !== activeSliceIndex) updateActiveUI(nearest, true);
+        requestAnimationFrame(animateWheel);
+      }
+
+      function onDragStart(x) { isDragging = true; isSnapping = false; dragMoved = false; dragStartX = x; lastDragX = x; lastDragTime = performance.now(); velocity = 0; }
+      function onDragMove(x) {
+        if (!isDragging) return;
+        const dx = x - lastDragX;
+        if (Math.abs(x - dragStartX) > 6) dragMoved = true;
+        const deltaDeg = -dx * 0.15;
+        currentAngle += deltaDeg;
+        const now = performance.now();
+        velocity = (deltaDeg / Math.max(now - lastDragTime, 8)) * 16.6;
+        lastDragX = x; lastDragTime = now;
+      }
+      function onDragEnd() {
+        if (!isDragging) return;
+        isDragging = false;
+        velocity = Math.max(-14, Math.min(14, velocity));
+        if (Math.abs(velocity) < 0.35) { isSnapping = true; targetAngle = Math.round(currentAngle / STEP_DEG) * STEP_DEG; }
+      }
+
+      stageEl.addEventListener('mousedown', (e) => onDragStart(e.clientX));
+      window.addEventListener('mousemove', (e) => onDragMove(e.clientX));
+      window.addEventListener('mouseup', onDragEnd);
+      stageEl.addEventListener('touchstart', (e) => { if (e.touches.length === 1) onDragStart(e.touches[0].clientX); }, { passive: true });
+      stageEl.addEventListener('touchmove', (e) => { if (e.touches.length === 1) onDragMove(e.touches[0].clientX); }, { passive: true });
+      stageEl.addEventListener('touchend', onDragEnd);
+
+      prevBtn.addEventListener('click', () => spinByStep(1));
+      nextBtn.addEventListener('click', () => spinByStep(-1));
+
+      flipCardScene.addEventListener('click', (e) => {
+        if (e.target.closest('#foodBookMenuBtn')) return;
+        flipCardScene.classList.toggle('is-flipped');
+      });
+      flipCardScene.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flipCardScene.classList.toggle('is-flipped'); }
+      });
+      flipBackBtn.addEventListener('click', (e) => { e.stopPropagation(); flipCardScene.classList.remove('is-flipped'); });
+      bookMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openBookingModal(`Catering: ${FOOD_MENUS[activeMenuIndex].title}`);
+      });
+
+      serviceButtons.forEach((btn) => {
+        btn.addEventListener('click', () => spinToMenuIndex(Number(btn.dataset.foodMenuIndex)));
+      });
+
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => { buildWheel(); renderCoverflow(); }, 140);
+      });
+
+      window.addEventListener('DOMContentLoaded', () => {
+        buildWheel();
+        animateWheel();
+      });
+    })();
+
+    // ---------- INITIALIZE ON LOAD ----------
+    window.addEventListener('DOMContentLoaded', () => {
+      buildCoverflow();
+      renderSlide();
+      selectService(0);
+      switchPackageTab('wedding');
+      filterGallery('all');
+    });
+  </script>
+</body>
+</html>
